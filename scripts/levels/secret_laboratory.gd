@@ -4,6 +4,7 @@ class_name SecretLaboratoryLevel
 ## LEVEL 02 — SECRET LABORATORY boshqaruvchisi.
 ## 10880px uzunlikdagi 6 hududli laboratoriya: tuzoqlar, harakatlanuvchi platformalar, Keycard va Security Door.
 
+const GameFeel = preload("res://scripts/vfx/game_feel_manager.gd")
 const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
 const SECRET_LAB_SCENE: String = "res://scenes/levels/secret_laboratory.tscn"
 const FINAL_BATTLE_SCENE: String = "res://scenes/levels/final_battle.tscn"
@@ -53,10 +54,10 @@ func _ready() -> void:
 	if player.camera:
 		player.camera.zoom = Vector2(1.2, 1.2)
 	player.set_camera_limits(0, 0, level_bounds.end.x, level_bounds.end.y)
-	player.respawn_at(_active_spawn_position, true)
+	player.respawn_at(_active_spawn_position, true, 48)
 	player.player_died.connect(_on_player_died)
 
-	combat_hud.set_level_info("LEVEL 02 — SECRET LAB", "SECTOR 02 — SECRET LABORATORY CLEARED")
+	combat_hud.set_level_info("2-DARAJA — MAXFIY LABORATORIYA", "2-SEKTOR — MAXFIY LABORATORIYA TOZALANDI")
 	combat_hud.bind_player(player)
 	combat_hud.set_score(_score)
 	combat_hud.retry_checkpoint_pressed.connect(_on_retry_checkpoint_pressed)
@@ -77,7 +78,11 @@ func _ready() -> void:
 		if enemy is EnemyBase:
 			(enemy as EnemyBase).enemy_died.connect(_on_enemy_died)
 
-	combat_hud.show_banner("LEVEL 02 — SECRET LABORATORY", Color(0.12, 0.92, 0.43, 1.0), 2.4)
+	if has_node("/root/AudioManager"):
+		AudioManager.play_music(AudioManager.MusicState.SECRET_LABORATORY)
+		AudioManager.play_ambience(&"secret_lab_hum")
+
+	combat_hud.show_banner("2-DARAJA — MAXFIY LABORATORIYA", Color(0.12, 0.92, 0.43, 1.0), 2.4)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -88,6 +93,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
 		SceneTransition.change_scene_to_file(SECRET_LAB_SCENE, 0.22)
 		get_viewport().set_input_as_handled()
+
+
+func _handle_android_back() -> void:
+	combat_hud.handle_android_back()
 
 
 func _build_lab_tiles() -> void:
@@ -103,17 +112,19 @@ func _build_lab_tiles() -> void:
 
 	# 3. Toxic Chambers (109..182) -> Keycard at x=162 (5184), Checkpoint 2 at x=177 (5664)
 	_fill_lab_floor(109, 120, 18)
-	# Toxic pit 121..136 with bridge & moving platform
+	# Toxic pit 121..136 with elevated one-way catwalk & MovingPlatform1 clearance (y=416 vs 506)
 	_fill_lab_floor(121, 136, 21) # basin floor under toxic liquid
-	_fill_catwalk(126, 131, 16)
+	_fill_catwalk(126, 131, 13)
 	_fill_lab_floor(137, 152, 18)
-	# Toxic pit 153..168 + elevated keycard platform
+	# Toxic pit 153..168 + elevated keycard platform + Checkpoint 2 return step (no softlock)
 	_fill_lab_floor(153, 168, 21)
 	_fill_catwalk(158, 165, 12)
+	_fill_catwalk(167, 171, 15)
 	_fill_lab_floor(169, 182, 18)
 
-	# 4. Security Sector (183..255) -> SecurityDoor at x=192 (6144), Checkpoint 3 at x=250 (8000)
+	# 4. Security Sector (183..255) -> SecurityDoor + solid bulkhead at x=192 (6144), Checkpoint 3 at x=250 (8000)
 	_fill_lab_floor(183, 214, 18)
+	_fill_security_bulkhead(191, 193, -4, 14)
 	_fill_catwalk(198, 206, 14)
 	_fill_lab_floor(218, 255, 18)
 	_fill_catwalk(226, 234, 13)
@@ -150,6 +161,12 @@ func _fill_catwalk(x_start: int, x_end: int, y_pos: int) -> void:
 		tile_map.set_cell(Vector2i(x, y_pos), 0, t)
 
 
+func _fill_security_bulkhead(x_start: int, x_end: int, y_top: int, y_bottom: int) -> void:
+	for x in range(x_start, x_end + 1):
+		for y in range(y_top, y_bottom + 1):
+			tile_map.set_cell(Vector2i(x, y), 0, Vector2i(1, 1) if (x + y) % 2 == 0 else Vector2i(4, 1))
+
+
 func _populate_lab_props() -> void:
 	# 1. Laboratory Entrance (0..1440 px)
 	_add_lab_sprite(TEX_ENTRY_DOOR, Vector2(96, 512), 2.0, false, Rect2(192, 0, 64, 64))
@@ -170,7 +187,7 @@ func _populate_lab_props() -> void:
 	_add_lab_sprite(TEX_TUBE_3, Vector2(5480, 512), 2.0, false)
 
 	# 4. Security Sector (5856..8160 px)
-	_add_warning_beacon(Vector2(6040, 430), Color(1.0, 0.15, 0.25, 0.9))
+	_add_warning_beacon(Vector2(6084, 436), Color(1.0, 0.15, 0.25, 0.9))
 	_add_animated_screen(TEX_SCREEN_2, Vector2(6320, 510), 4, 32, 42)
 	_add_warning_beacon(Vector2(6880, 430), Color(1.0, 0.15, 0.25, 0.9))
 	_add_lab_sprite(TEX_CABLE_BRIDGE, Vector2(7200, 560), 2.0, false)
@@ -236,16 +253,16 @@ func _add_warning_beacon(pos: Vector2, light_color: Color) -> void:
 func _on_keycard_collected(_id: String) -> void:
 	_has_keycard = true
 	security_door.unlock()
-	combat_hud.show_banner("KEYCARD ACQUIRED — DOOR UNLOCKED", Color(0.0, 0.941176, 1.0, 1.0), 2.0)
+	combat_hud.show_banner("KALIT KARTA OLINDI — ESHIK OCHILDI", Color(0.0, 0.941176, 1.0, 1.0), 2.0)
 
 
 func _on_door_locked_attempted(_id: String) -> void:
-	combat_hud.show_banner("KEYCARD REQUIRED", Color(1.0, 0.25, 0.35, 1.0), 1.4)
+	combat_hud.show_banner("KALIT KARTA KERAK", Color(1.0, 0.25, 0.35, 1.0), 1.4)
 
 
 func _on_checkpoint_activated(new_spawn_pos: Vector2) -> void:
 	_active_spawn_position = new_spawn_pos
-	combat_hud.show_banner("CHECKPOINT ACTIVATED", Color(0.0, 0.941176, 1.0, 1.0), 1.8)
+	combat_hud.show_banner("CHEKPOINT FAOLLASHTIRILDI", Color(0.0, 0.941176, 1.0, 1.0), 1.8)
 
 
 func _on_enemy_died(_enemy: EnemyBase, score_reward: int) -> void:
@@ -259,18 +276,26 @@ func _on_fall_zone_body_entered(body: Node2D) -> void:
 		var p := body as Player
 		if p.health_component.is_dead():
 			return
-		p.take_damage(20, Vector2.UP)
+		p.take_damage(20, Vector2.UP, true)
 		if not p.health_component.is_dead():
 			p.respawn_at(_active_spawn_position, false)
 
 
 func _on_player_died() -> void:
+	if has_node("/root/AudioManager"):
+		AudioManager.on_game_over()
 	combat_hud.show_game_over()
 
 
 func _on_retry_checkpoint_pressed() -> void:
+	GameFeel.clear_transient(self)
 	combat_hud.hide_game_over()
-	player.respawn_at(_active_spawn_position, true)
+	if has_node("/root/AudioManager"):
+		AudioManager.on_checkpoint_retry(AudioManager.MusicState.SECRET_LABORATORY)
+	for enemy in enemies_container.get_children():
+		if enemy is EnemyBase:
+			(enemy as EnemyBase).reset_to_checkpoint_state()
+	player.respawn_at(_active_spawn_position, true, 24)
 	if _has_keycard:
 		security_door.unlock()
 
@@ -280,6 +305,8 @@ func _on_security_gate_reached() -> void:
 		return
 	_level_completed = true
 	player.set_controls_enabled(false)
+	if has_node("/root/AudioManager"):
+		AudioManager.on_level_completed()
 	LevelProgressManager.commit_level_result(2, _score, _kills)
 	LevelProgressManager.unlock_level(3)
 	combat_hud.show_level_complete(true)

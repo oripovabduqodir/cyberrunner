@@ -1,20 +1,45 @@
 # HANDOFF.md — Loyiha Holati va Topshirish Jurnali
 
 ## Joriy Bosqich
-**8.1.10-BOSQICH: OMEGA-X Boss AI, Combat Behavior and Gameplay Fix** — **YAKUNLANDI** (Haqiqiy `final_battle.tscn` sahnasidagi avtomatik jangovar test va Godot konsol tekshiruvlari muvaffaqiyatli o‘tdi; foydalanuvchining `F5` amaliy sinovi kutilmoqda).
+**10-BOSQICH: Final Release & Project Delivery** — **YAKUNLANDI (`10.2–10.5, 10.7, 10.9–10.10 COMPLETE`; `10.1` Real Android Release APK Validation = `PENDING`; `10.6` Public GitHub Source = `NOT READY` / Private = `READY`; `10.8` Google Play `AAB` = `OPTIONAL / PENDING`; `8.2.5–8.2.7` Audio = `DEFERRED`)**.
+- **Yakuniy Delivery & Build Artifaktlari:**
+  - Delivery to‘plami: `D:\Tizim\Cyber Runner_Builds\Final_Release\` (`21` fayl, `0` taqiqlangan fayl: `CYBER_RUNNER_v1.0.1_arm64_release.apk`, `README_UZ.md`, `INSTALLATION_GUIDE_UZ.md`, `GAME_CONTROLS_UZ.md`, `RELEASE_NOTES.md`, `SHA256SUMS.txt`, `THIRD_PARTY_NOTICES.txt`, `13` curated screenshot).
+  - Yakuniy APK lar (`D:\Tizim\Cyber Runner_Builds\Android\`): `CYBER_RUNNER_v1.0.1_arm64_release.apk` (`37,058,425 B` / `35.34 MiB`, `versionName=1.0.1`, `versionCode=3`, `SHA-256: 002AC77D92E78523D5CA57F6BFECD62B0C71AF0F166897A28BA84BF45CF91004`) hamda oldingi Debug `v1.0.0` (`38,869,336 B`) va `v1.0.1` (`38,869,336 B`).
+  - Release Keystore (`D:\DevelopmentTools\SigningKeys\CYBER_RUNNER\cyber_runner_release.jks`, `4,436 B`, `RSA 4096-bit`, Git repodan tashqarida, parolsiz `export_presets.cfg`), telefondagi real `progress.cfg` read-only zaxirasi (`D:\Tizim\Cyber Runner_Backups\DeviceData_2ff68947_20261207\progress.cfg`, `66 B`, `unlocked_level=2`, `best_score=1900`).
+- **1–10-Bosqichlar Yakuniy Holati:**
+  - **`COMPLETE`:** `1–7`, `8.1–8.1.9`, `8.2.1–8.2.4`, `8.3.1–8.3.8`, `8.4.1–8.4.8`, `8.5.1–8.5.5`, `9.1–9.4`, `9.6`, `9.7`, `10.2–10.5`, `10.7`, `10.9–10.10`.
+  - **`PARTIAL`:** `9.5` / `9.6.1` (Redmi Note 11 da `v1.0.0` startup/PSS o‘lchangan; `v1.0.1` Debug foydalanuvchi amaliy sinovi tasdiqlangan, biroq `v1.0.1` instrumental FPS/PSS/thermal `PENDING`).
+  - **`PENDING`:** `10.1` (Haqiqiy telefonda Release APK `code=3` sinovi), `10.8` (Google Play `AAB` & listing — `OPTIONAL`).
+  - **`DEFERRED`:** `8.2.5–8.2.7` (Ambience, UI Audio, Final Audio Polish).
+- **Kanonik Git & Resurs Holati:** Yagona kanonik Git root `D:\Tizim\Cyber Runner\cyberrunner` (`HEAD 37aa5e3`, `origin` hozir Public `HTTP 200` va tarixda `61` CraftPix fayli bor -> **Private ga o‘tkazish tavsiya etiladi**; `git commit`/`push` bajarilmagan). Loyiha tarkibi: **`148` Gameplay PNG + `5` Branding PNG (`153` PNG) + `13` curated screenshot (`screenshots/.gdignore`, APK dan chiqarilgan)**, **`78` CC0 Kenney WAV**, **`3` DavidKBD CC BY 4.0 OGG**, **`46` `.gd`**, **`35` `.tscn`**, **`7` `.tres`**, **`1` `.gdshader`**, **`3` `licenses/*.txt`**, **`5` autoload**.
+- **10-Bosqich Yakuniy Hujjatlari:** [README.md](README.md), [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md), [USER_GUIDE_UZ.md](USER_GUIDE_UZ.md), [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md), [GAME_DESIGN_DOCUMENT.md](GAME_DESIGN_DOCUMENT.md), [FINAL_TEST_REPORT.md](FINAL_TEST_REPORT.md), [FINAL_RELEASE_CHECKLIST.md](FINAL_RELEASE_CHECKLIST.md), [PROJECT_DELIVERY_REPORT.md](PROJECT_DELIVERY_REPORT.md), [ROADMAP.md](ROADMAP.md) va [EXPORT_RESOURCE_MANIFEST.csv](EXPORT_RESOURCE_MANIFEST.csv).
 
-## Bajarilgan Ishlar (8.1.10-BOSQICH)
-1. **Asl Sabab (`_player_ref == null`):**
-   - `final_battle.tscn` da `OmegaX` tuguni `Player` dan oldin joylashgani sababli `OmegaX._ready()` vaqtida `Player` hali `"player"` guruhiga qo‘shilmagan va `_player_ref == null` bo‘lib qolgan edi (`_on_action_timer_timeout()` va harakat darhol qaytib ketardi).
-   - `omega_x.gd` ga `_ensure_player_ref()` (`_ready()` da `call_deferred`, `activate_boss()`, `_physics_process()` va `_on_action_timer_timeout()` ichida guruh + `find_child` tekshiruvi) qo‘shildi.
-2. **Boss AI, Hitbox va Yaqin Jang Yechimlari (`omega_x.tscn`, `omega_x.gd`, `final_battle.tscn`):**
-   - `_action_serial` korutin himoyasi va `action_timer` watchdog yordamida Boss `IDLE` yoki `PHASE_TRANSITION` da hech qachon qotib qolmaydi.
-   - `ContactArea` (`15 dmg`, `0.55s` + Player `0.75s` i-frames, knockback) va `MeleeHitbox` (`20/24 dmg` yaqin masofali Cleave hujumi + oldindan ogohlantirish) qo‘shildi; `LaserArea` yaqin bo‘shliqni yopish uchun `offset_left = 12.0` ga sozlandi.
-   - Phase 01 (Ta’qib, Plasma, yaqin Cleave, Ground Slam), Phase 02 (Tezroq ta’qib, 3x Plasma, Laser Beam, Drone Summoning, Ground Slam/Cleave) va Phase 03 (Agressiv ta’qib, darhol Ground Slam + shockwave, kuchaytirilgan Overload Laser, tezkor 3x Plasma, `PhaseSparks`) to‘liq faollashtirildi.
-   - `BossArenaTrigger` balandligi (`640px`) kengaytirildi; `Frost Guardian` 53 ta kadr, 3-fazali shader, `1000 HP` va `5000 score` saqlandi.
+## Audio, Tasdiqlash va Reliz Holati (8.2.4–10.10)
+- Loyihada **78 ta SFX WAV** (`2,434,292` bayt diskda; `692,024` bayt = `0.66 MB` QOA RAM, **100% Kenney CC0**), **3 ta Soundtrack OGG** (`8,304,332` bayt, `544.0 s`), **5 ta autoload**, **46 ta `.gd`**, **35 ta `.tscn`**, **7 ta `.tres`**, **1 ta `.gdshader`**, **`148` ta gameplay PNG** + **`5` ta branding PNG** + **`1` ta excluded `app_icon_master.svg`** (`311,690` B), **`3` ta `licenses/*.txt`** (`109,075` B) saqlangan.
+- **DEFERRED (Keyinga qoldirildi):** **8.2.5 (Environmental Ambience)**, **8.2.6 (UI & Menu Audio)** va **8.2.7 (Final Audio Polish)**.
+- **Tarqatish Holatlari:** **Android Release APK Sideload (`35.34 MiB`, `SHA-256: 002AC77D...`) = `READY`**, **Private GitHub Repo = `READY`**, **Public GitHub Source = `NOT READY`**, **Real Release Device Test = `PENDING`**, **Google Play (`AAB`) = `OPTIONAL / PENDING`**.
 
-## Tekshiruv Natijalari
-- `verify_omega_combat.gd` (`final_battle.tscn`): Boss aktivatsiyasi, ta’qib (`walk`, `4580 -> 4350`, o‘ngga burilish), Plasma (`100 -> 82`), Close/Contact (`100 -> 70`), Phase 2 Laser+Drone (`100 -> 34`), Phase 3 Ground Slam+Sparks (`100 -> 34`), Checkpoint Retry reset va Death (`5000` yagona ball + `GAME COMPLETED`) barchasi `EXIT:0` bilan o‘tdi.
+## Keyingi Qadam (Foydalanuvchi Ixtiyorida)
+1. [FINAL_RELEASE_CHECKLIST.md](FINAL_RELEASE_CHECKLIST.md) bo‘yicha GitHub `oripovabduqodir/cyberrunner` repozitoriyasini **Private** qilib qo‘yish va keyin commit/push qilish.
+2. [RELEASE_INSTALLATION_GUIDE.md](RELEASE_INSTALLATION_GUIDE.md) bo‘yicha telefonda Debug ilovani qo‘lda o‘chirib, `Final_Release\CYBER_RUNNER_v1.0.1_arm64_release.apk` ni haqiqiy qurilmada yakuniy sinovdan o‘tkazish.
+3. Istalganda `10.8` bo‘yicha Google Play (`AAB`) chiqarishga o‘tish.
 
-## Keyingi Qadam
-Foydalanuvchi Godot Editor’da `F5` bosib **Final Battle** jangini amalda sinab tasdiqlaganidan so‘ng **8.2-BOSQICH** ga o‘tiladi.
+## 8.3.1–8.3.7 Bajarilgan Ishlar
+1. **8.3.1 (Yakunlandi):** Barcha tizimlar auditi, balans jadvallari va [GAMEPLAY_AUDIT.md](GAMEPLAY_AUDIT.md) hisoboti (`4 HIGH`, `3 MEDIUM`, `4 LOW`) hamda `verify_gameplay_audit_831.gd` yaratildi.
+2. **8.3.2 (Yakunlandi va Foydalanuvchi F5 Bilan Tasdiqladi):** `jump_buffer_time = 0.18 s` + Dash Jump, `0.16 s` Dash combat i-frames (FallZone/tuzoqlar istisnosiz), `knockback_lock = 0.12 s`, Checkpoint ammo recovery (`12/24`, Boss `12/48`), Mobile `Top-Center BossPanel`, `FIRE` Drag-to-Aim 360° va `verify_player_movement_832.gd` (`EXIT=0`).
+3. **8.3.3 (Yakunlandi va Foydalanuvchi F5 Bilan Tasdiqladi):** `PlasmaPistol` (`18 dmg`, `72` burst / `54.68` sustained DPS, reload/muzzle tuzatildi), `CyberBlade` (`45 dmg`, `0.45 s` = `100 DPS`, Wall LOS), `Player` signal/priority animatsiyasi, `Projectile` swept anti-tunneling.
+4. **8.3.4 (Yakunlandi va Foydalanuvchi F5 Bilan Tasdiqladi):** `EnemyBase` kengaytirilgan `State`, yo‘nalishli FOV + yaqin orqa sezish (`Patrol 120°/60px`, `Elite 140°/80px`), `Camera2D` / `±280 px` off-screen himoyasi, `SEARCH -> RETURN`, Elite hyper-armor + stun-lock himoyasi, Drone optimal masofa (`180..260 px`), Turret LOS bekorli warn, va Checkpoint Retry tirik dushman tiklanishi (`verify_enemy_ai_834.gd` + barcha skriptlar va sahnalar `EXIT:0`).
+5. **8.3.5 (Yakunlandi — Avtomatik Verifikatsiya `EXIT:0`; alohida `F5` tasdig‘i berilmagan):**
+   - **One-Way Platformalar:** `neon_city_tileset.tres` (`8–9`), `lab_tileset.tres` (`0:3..2:3`) va `tower_tileset.tres` (`3–4`, `final_battle.gd`) orqali ko‘prik/koridor catwalklar `one_way = true` (`ArenaCatwalk1/2` `8.3.6` da yangilandi).
+   - **SecretLab `HIGH-2` Yechimlari:** `SecurityDoor` tepasiga yopiq bulkhead devor (`191..193, y=-4..14 -> door_bypassed=false`) + Keycard qaytish One-Way step catwalk (`167..171 @ y=480`); `Catwalk 126..131 -> y=13 (416)` va `MovingPlatform1 (+376)` / `MovingPlatform3 (y=530)` (`mp1_catwalk_overlap=false`).
+   - **Zonalar & Balans:** `NeonCity` Industrial (`ElectricTrap1 @ 6008`, `LaserTrap1 @ 6632`), `SecretLab` (`PatrolRobot2 @ 3030`, `EliteRobot1 @ 6710`, `+PatrolRobot4 @ 9440` -> `12` dushman / `880 HP`), `FinalBattle` kirish chiroqlari va [LEVEL_DESIGN_REPORT.md](LEVEL_DESIGN_REPORT.md).
+6. **8.3.6 (Yakunlandi va Foydalanuvchi Tasdiqladi):**
+   - **Boss Arena & Catwalk Bosimi (`omega_x.gd`, `final_battle.gd`):** `ArenaCatwalk1/2` (`117..124`, `136..143`, `Sources 3–4`) `one_way = true`; adaptiv masofa (`effective_stop = 205.0`), yelka Plasma (`floor_y - 144.0 = 432 px`) hamda ogohlantirish boshida burchakka qulflanuvchi halol `LaserArea` (`scale = Vector2.ONE`) orqali `catwalk_safe=false` ta’minlandi.
+   - **Death Cleanup & Anti-Softlock (`omega_x.gd`, `attack_drone.gd`, `final_battle.gd`):** HP `0` bo‘lgan kadrdayoq `boss_death_started` chaqirilgan dronlarni (`disarm_for_encounter_cleanup()`, `0` score farming), aktiv snaryad/zarba to‘lqinlarini (`recycle_immediately()`) va lazer halqasini tozalaydi (`drones_during_death=0`, `boss_projectiles_during_death=0`); yagona `5000` ball va `GAME COMPLETED` saqlandi.
+   - **Boss Retry Resurs & Anti-Farming (`final_battle.gd`, `plasma_pistol.gd`):** `ArenaAmmo1/2` va `ArenaHealth1` duplikatsiz tiklanadi (`arena_ammo_recovery=true`, `arena_ammo_duplicate=false`); `_pre_boss_ammo_total` + `apply_boss_retry_ammo()` `+48` o‘q farmingini bloklaydi (`boss_retry_ammo_farming=false`), Pause `ActionTimer` va `create_timer(..., false)` larni to‘xtatadi; [BOSS_FIGHT_REPORT.md](BOSS_FIGHT_REPORT.md).
+7. **8.3.7 (Yakunlandi — Avtomatik Verifikatsiya `EXIT:0`; `F5` tasdig‘i kutilmoqda):**
+   - **GameFeelManager & Hitstop (`scripts/vfx/game_feel_manager.gd`, `scene_transition.gd`):** Autoload qo‘shmasdan `/root/SceneTransition/GameFeelManager` orqali `CyberBlade` (`0.035 s`), `PlayerHurt` (`0.025 s`), `EnemyDeath` (`0.030 s`), `BossSlam` (`0.040 s`), `BossDeath` (`0.060 s`, max `0.065 s`) hitstop va kadrlararo tiklanish joriy etildi.
+   - **Camera Shake, Ghosting & VFX:** `PlasmaFire` (`1.4 px`), `BladeHit` (`2.8 px`), `PlayerHurt` (`3.6 px`), `EnemyDeath` (`2.5 px`), `Boss` (`2.2–9.0 px`, `<= 10.0 px`) silkinishlari, Dash afterimage (`0/3/5`, pooling `<= 12`), sakrash/qadam/qo‘nish changi, snaryad/dushman/Boss uchqunlari va `CombatHUD` tween tozalashlari qo‘shildi.
+   - **Sozlamalar, Shutdown & Testlar:** `SettingsManager` va `SettingsMenu` ga `camera_shake_enabled` + `reduced_flash` (`user://settings.cfg`) qo‘shildi; `AudioManager.shutdown_for_exit()` bilan `[LOW-4]` `0` leak hal qilindi; [GAME_FEEL_REPORT.md](GAME_FEEL_REPORT.md), `verify_game_feel_837.gd` va yangilangan `verify_gameplay_audit_831.gd` hamda to‘liq regressiya suite (`EXIT:0`) o‘tdi (*real Android qurilma va `8.3.7` `F5` jonli sinovi kutilmoqda*).
+8. **8.3.8 (Yakunlandi — Avtomatik QA `EXIT:0`; Foydalanuvchi `F5` Tasdig‘i Kutilmoqda):**
+   - `verify_final_gameplay_838.gd` (`13` guruh / `241` assert), barcha `15/15` avtomatik test skripti va `35/35` sahna `0` skript xato / `0` leak bilan o‘tdi; [FINAL_GAMEPLAY_TEST_REPORT.md](FINAL_GAMEPLAY_TEST_REPORT.md) va [MOBILE_OPTIMIZATION_READINESS.md](MOBILE_OPTIMIZATION_READINESS.md) yaratildi.

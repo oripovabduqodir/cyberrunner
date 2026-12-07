@@ -6,6 +6,7 @@ class_name OmegaXBoss
 
 signal boss_health_changed(current_health: int, max_health: int)
 signal boss_phase_changed(phase_number: int, phase_title: String)
+signal boss_death_started
 signal boss_defeated(score_reward: int)
 signal summon_drone_requested(spawn_pos: Vector2)
 
@@ -24,7 +25,9 @@ enum BossState {
 	DEAD,
 }
 
+const GameFeel = preload("res://scripts/vfx/game_feel_manager.gd")
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/weapons/projectile.tscn")
+const LASER_LOOP_TOKEN: StringName = &"omega_x_laser_loop"
 
 @export var score_reward: int = 5000
 @export var move_speed: float = 95.0
@@ -78,10 +81,13 @@ var _flash_tween: Tween
 var _slam_tween: Tween
 var _warn_tween: Tween
 var _active_temp_nodes: Array[Node] = []
+var _footstep_timer: float = 0.0
+var _was_laser_loop_active: bool = false
 
 
 func _ready() -> void:
 	add_to_group(&"enemies")
+	add_to_group(&"boss")
 	_origin_pos = global_position
 	floor_y = _origin_pos.y
 	if animated_sprite.material is ShaderMaterial:
@@ -90,9 +96,11 @@ func _ready() -> void:
 
 	_set_laser_warning_visible(false)
 	laser_beam.visible = false
+	laser_area.scale = Vector2.ONE
 	laser_shape.disabled = true
 	melee_shape.disabled = true
 	contact_shape.disabled = true
+	action_timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
 	_face_dir(-1)
 	_apply_phase_visuals(Phase.PHASE_1_DEFENSE)
 
@@ -108,6 +116,11 @@ func _ready() -> void:
 	# FinalBattle darajasida Player sahnada Boss dan keyin joylashgani sababli deferred va runtime da qidiriladi.
 	_ensure_player_ref()
 	call_deferred(&"_ensure_player_ref")
+	set_process(current_state != BossState.DORMANT and current_state != BossState.DEAD)
+
+
+func _exit_tree() -> void:
+	_stop_laser_loop()
 
 
 func _ensure_player_ref() -> bool:
@@ -140,6 +153,12 @@ func _process(delta: float) -> void:
 
 	if current_state == BossState.DEAD or not _are_vfx_enabled():
 		_boss_material.set_shader_parameter(&"core_pulse", 0.0)
+		if current_state == BossState.DEAD and _hurt_anim_cooldown <= 0.0 and _contact_cooldown <= 0.0 and (_flash_tween == null or not _flash_tween.is_running()):
+			set_process(false)
+		return
+	if current_state == BossState.DORMANT:
+		_boss_material.set_shader_parameter(&"core_pulse", 0.04)
+		set_process(false)
 		return
 
 	_pulse_time += delta
@@ -170,17 +189,26 @@ func activate_boss() -> void:
 	else:
 		_face_dir(-1)
 	_apply_phase_visuals(Phase.PHASE_1_DEFENSE)
+	set_process(true)
 	animated_sprite.play(&"walk")
 	boss_health_changed.emit(health_component.current_health, health_component.max_health)
-	boss_phase_changed.emit(1, "PHASE 01 — DEFENSE MODE")
+	boss_phase_changed.emit(1, "1-FAZA — HIMOYA REJIMI")
+	_play_sfx(&"boss_activate", global_position)
+	var phase1_serial: int = _action_serial
+	get_tree().create_timer(0.42, false).timeout.connect(func() -> void:
+		if is_instance_valid(self) and phase1_serial == _action_serial and current_state != BossState.DORMANT and current_state != BossState.DEAD and current_phase == Phase.PHASE_1_DEFENSE:
+			_play_sfx(&"boss_phase_01", global_position)
+	, CONNECT_ONE_SHOT)
 	action_timer.start(0.85)
 
 
 func reset_boss() -> void:
 	_action_serial += 1
 	action_timer.stop()
+	_stop_laser_loop()
 	_kill_active_tweens()
 	_clear_temp_effects()
+	_footstep_timer = 0.0
 	_laser_active = false
 	_melee_active = false
 	_melee_hit_applied = false
@@ -211,6 +239,7 @@ func reset_boss() -> void:
 	animated_sprite.play(&"idle")
 	_apply_phase_visuals(Phase.PHASE_1_DEFENSE)
 	health_component.reset_health()
+	set_process(false)
 
 
 func register_drone_died() -> void:
@@ -230,17 +259,16 @@ func _physics_process(delta: float) -> void:
 	_ensure_player_ref()
 
 	if _laser_active:
+		if _was_laser_loop_active and has_node("/root/AudioManager"):
+			AudioManager.update_loop_2d_position(LASER_LOOP_TOKEN, muzzle.global_position)
 		for body in laser_area.get_overlapping_bodies():
 			if body is Player:
 				(body as Player).take_damage(22, Vector2(_facing_dir, -0.3))
 
 	if _melee_active and not _melee_hit_applied:
 		for body in melee_hitbox.get_overlapping_bodies():
-			if body is Player:
-				var melee_dmg: int = melee_damage + (4 if current_phase == Phase.PHASE_3_OVERLOAD else 0)
-				if (body as Player).take_damage(melee_dmg, Vector2(_facing_dir, -0.35)):
-					_melee_hit_applied = true
-					break
+			if body is Player and _try_melee_hit_player(body as Player):
+				break
 
 	if current_state != BossState.PHASE_TRANSITION and _contact_cooldown <= 0.0:
 		for body in contact_area.get_overlapping_bodies():
@@ -254,6 +282,7 @@ func _physics_process(delta: float) -> void:
 						_contact_cooldown = 0.55
 						break
 
+	var stepped_walk: bool = false
 	if current_state in [BossState.IDLE, BossState.MOVE]:
 		if _player_ref != null and not _player_ref.health_component.is_dead():
 			var dir_x: float = signf(_player_ref.global_position.x - global_position.x)
@@ -270,20 +299,35 @@ func _physics_process(delta: float) -> void:
 				stop_dist = 105.0
 
 			var dist_x: float = absf(_player_ref.global_position.x - global_position.x)
-			if _is_closing_in and dist_x <= stop_dist:
+			var player_elevated: bool = _player_ref.global_position.y < floor_y - 80.0
+			var effective_stop: float = 205.0 if player_elevated else stop_dist
+			if _is_closing_in and dist_x <= effective_stop:
 				_is_closing_in = false
-			elif not _is_closing_in and dist_x >= stop_dist + 32.0:
+			elif not _is_closing_in and dist_x >= effective_stop + 32.0:
 				_is_closing_in = true
 
 			var move_dir: float = dir_x if not is_zero_approx(dir_x) else float(_facing_dir)
-			velocity.x = move_dir * move_speed * speed_mult if _is_closing_in else 0.0
+			if player_elevated and dist_x < 155.0:
+				# Platforma ostida tiqilib qolmaslik uchun aniq nishon masofasiga siljiydi
+				var step_away: float = -move_dir
+				if global_position.x + step_away * 140.0 < arena_left_x + 80.0:
+					step_away = 1.0
+				elif global_position.x + step_away * 140.0 > arena_right_x - 80.0:
+					step_away = -1.0
+				velocity.x = step_away * move_speed * speed_mult
+			else:
+				velocity.x = move_dir * move_speed * speed_mult if _is_closing_in else 0.0
+			var prev_x: float = global_position.x
 			global_position.x = clampf(global_position.x + velocity.x * delta, arena_left_x + 80.0, arena_right_x - 80.0)
 			global_position.y = floor_y
+			var moved_real: bool = absf(global_position.x - prev_x) > 0.1
 
 			if not _hurt_anim_playing:
 				var move_anim: StringName = &"walk" if absf(velocity.x) > 1.0 else &"idle"
 				if animated_sprite.animation != move_anim:
 					animated_sprite.play(move_anim)
+				if move_anim == &"walk" and moved_real:
+					stepped_walk = true
 
 			# Kafolat: Boss harakatsiz qolib ketmasligi uchun action_timer to'xtagan bo'lsa qayta yoqiladi.
 			if action_timer.is_stopped():
@@ -293,13 +337,23 @@ func _physics_process(delta: float) -> void:
 			if not _hurt_anim_playing and animated_sprite.animation != &"idle":
 				animated_sprite.play(&"idle")
 
+	if stepped_walk:
+		_footstep_timer -= delta
+		if _footstep_timer <= 0.0:
+			_play_sfx(&"boss_footstep", global_position)
+			_footstep_timer = 0.48
+	else:
+		_footstep_timer = minf(_footstep_timer, 0.10)
+
 
 func _face_dir(dir: int) -> void:
 	_facing_dir = 1 if dir >= 0 else -1
 	# Frost Guardian asl kadrlari chapga qaragan holda chizilgan
 	animated_sprite.flip_h = _facing_dir > 0
 	muzzle.position.x = 62.0 * float(_facing_dir)
-	laser_area.scale.x = float(_facing_dir)
+	if not _laser_active:
+		laser_area.scale = Vector2.ONE
+		laser_area.rotation = 0.0 if _facing_dir > 0 else PI
 	melee_hitbox.position.x = 78.0 * float(_facing_dir)
 
 
@@ -310,13 +364,14 @@ func _on_health_changed(current_hp: int, max_hp: int) -> void:
 
 	var ratio: float = float(current_hp) / float(max_hp)
 	if current_phase == Phase.PHASE_1_DEFENSE and ratio <= 0.70:
-		_enter_phase(Phase.PHASE_2_ATTACK, "PHASE 02 — ATTACK MODE")
+		_enter_phase(Phase.PHASE_2_ATTACK, "2-FAZA — HUJUM REJIMI")
 	elif current_phase == Phase.PHASE_2_ATTACK and ratio <= 0.30:
-		_enter_phase(Phase.PHASE_3_OVERLOAD, "PHASE 03 — OVERLOAD MODE")
+		_enter_phase(Phase.PHASE_3_OVERLOAD, "3-FAZA — ORTIQCHA YUKLAMA")
 
 
 func _enter_phase(new_phase: Phase, title: String) -> void:
 	_action_serial += 1
+	_stop_laser_loop()
 	current_phase = new_phase
 	current_state = BossState.PHASE_TRANSITION
 	action_timer.stop()
@@ -334,13 +389,18 @@ func _enter_phase(new_phase: Phase, title: String) -> void:
 	melee_shape.set_deferred("disabled", true)
 
 	boss_phase_changed.emit(int(new_phase), title)
+	if new_phase == Phase.PHASE_2_ATTACK:
+		_play_sfx(&"boss_phase_02", global_position)
+	elif new_phase == Phase.PHASE_3_OVERLOAD:
+		_play_sfx(&"boss_phase_03", global_position)
 	animated_sprite.play(&"phase_transition")
-	_trigger_camera_shake(4.5, 0.3)
+	GameFeel.trigger_impact(self, global_position + Vector2(0.0, -64.0), Vector2.UP, &"boss_phase")
+	_trigger_camera_shake(5.0, 0.25)
 	_apply_phase_visuals(new_phase)
 	_trigger_hit_flash(0.65, 0.38, Color(1.0, 0.72, 0.92, 1.0))
 
 	var phase_serial: int = _action_serial
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(1.1, false).timeout
 
 	if phase_serial != _action_serial or current_state != BossState.PHASE_TRANSITION or health_component.is_dead() or not is_instance_valid(self):
 		return
@@ -367,11 +427,14 @@ func _on_action_timer_timeout() -> void:
 
 	var dist_x: float = absf(_player_ref.global_position.x - global_position.x)
 	var dist_y: float = absf(_player_ref.global_position.y - floor_y)
-	var player_is_close: bool = dist_x <= 170.0 and dist_y <= 130.0
+	var player_elevated: bool = _player_ref.global_position.y < floor_y - 80.0
+	var player_is_close: bool = not player_elevated and dist_x <= 170.0 and dist_y <= 110.0
 
 	match current_phase:
 		Phase.PHASE_1_DEFENSE:
-			if player_is_close and _attack_cycle % 2 == 1:
+			if player_elevated:
+				await _do_plasma_attack(1, 360.0, my_serial)
+			elif player_is_close and _attack_cycle % 2 == 1:
 				await _do_melee_cleave(my_serial)
 			elif _attack_cycle % 3 == 0:
 				await _do_ground_slam(my_serial)
@@ -380,7 +443,16 @@ func _on_action_timer_timeout() -> void:
 			_schedule_next_action(1.15, my_serial)
 		Phase.PHASE_2_ATTACK:
 			var step: int = _attack_cycle % 4
-			if player_is_close and step != 1:
+			if player_elevated:
+				if step == 1:
+					await _do_laser_beam(0.65, 0.9, my_serial)
+				elif step == 2 and _active_drones < 2:
+					await _do_summon_drone(my_serial)
+				elif step == 3:
+					await _do_laser_beam(0.65, 0.9, my_serial)
+				else:
+					await _do_plasma_attack(3, 400.0, my_serial)
+			elif player_is_close and step != 1:
 				await _do_melee_cleave(my_serial)
 			elif step == 0:
 				await _do_plasma_attack(3, 400.0, my_serial)
@@ -396,7 +468,14 @@ func _on_action_timer_timeout() -> void:
 			_schedule_next_action(0.95, my_serial)
 		Phase.PHASE_3_OVERLOAD:
 			var step3: int = _attack_cycle % 4
-			if step3 == 0:
+			if player_elevated:
+				if step3 == 1 or step3 == 0:
+					await _do_laser_beam(0.52, 1.05, my_serial)
+				elif step3 == 3 and _active_drones < 2:
+					await _do_summon_drone(my_serial)
+				else:
+					await _do_plasma_attack(3, 460.0, my_serial)
+			elif step3 == 0:
 				await _do_ground_slam(my_serial)
 			elif step3 == 1:
 				await _do_laser_beam(0.52, 1.05, my_serial)
@@ -432,14 +511,15 @@ func _do_melee_cleave(expected_serial: int) -> void:
 	# Hujumdan oldin vizual ogohlantirish
 	animated_sprite.play(&"laser_charge")
 	_trigger_hit_flash(0.45, 0.28, Color(1.0, 0.55, 0.25, 1.0))
-	await get_tree().create_timer(0.32).timeout
+	await get_tree().create_timer(0.32, false).timeout
 	if expected_serial != _action_serial or current_state != BossState.ATTACK or health_component.is_dead() or not is_instance_valid(self):
 		return
 
 	if _ensure_player_ref():
 		_face_dir(1 if _player_ref.global_position.x >= global_position.x else -1)
 	animated_sprite.play(&"plasma_attack")
-	await get_tree().create_timer(0.24).timeout
+	_play_sfx(&"boss_melee_swing", melee_hitbox.global_position)
+	await get_tree().create_timer(0.24, false).timeout
 	if expected_serial != _action_serial or current_state != BossState.ATTACK or health_component.is_dead() or not is_instance_valid(self):
 		return
 
@@ -447,78 +527,107 @@ func _do_melee_cleave(expected_serial: int) -> void:
 	melee_shape.set_deferred("disabled", false)
 	for body in melee_hitbox.get_overlapping_bodies():
 		if body is Player and not _melee_hit_applied:
-			var melee_dmg: int = melee_damage + (4 if current_phase == Phase.PHASE_3_OVERLOAD else 0)
-			if (body as Player).take_damage(melee_dmg, Vector2(_facing_dir, -0.35)):
-				_melee_hit_applied = true
+			if _try_melee_hit_player(body as Player):
 				break
 	_trigger_camera_shake(2.6, 0.16)
-	await get_tree().create_timer(0.22).timeout
+	await get_tree().create_timer(0.22, false).timeout
 
 	_melee_active = false
 	melee_shape.set_deferred("disabled", true)
-	if expected_serial != _action_serial:
+	if expected_serial != _action_serial or current_state == BossState.DEAD or health_component.is_dead():
 		return
-	await get_tree().create_timer(0.22).timeout
+	await get_tree().create_timer(0.22, false).timeout
 
 
 func _do_plasma_attack(count: int, speed: float, expected_serial: int) -> void:
 	current_state = BossState.ATTACK
 	velocity = Vector2.ZERO
 	animated_sprite.play(&"plasma_attack")
+	_play_sfx(&"boss_plasma_charge", muzzle.global_position)
 	_trigger_hit_flash(0.35, 0.25, Color(0.75, 0.95, 1.0, 1.0))
-	await get_tree().create_timer(0.38).timeout
+	await get_tree().create_timer(0.38, false).timeout
 	if expected_serial != _action_serial or current_state != BossState.ATTACK or health_component.is_dead() or not is_instance_valid(self):
 		return
 	if not _ensure_player_ref() or _player_ref.health_component.is_dead():
 		return
 
+	var player_elevated: bool = _player_ref.global_position.y < floor_y - 80.0
 	var spawn_origin: Vector2 = muzzle.global_position
-	if absf(_player_ref.global_position.x - global_position.x) < 90.0:
+	if player_elevated:
+		# Yelka zambarak nuqtasi catwalk balandligidan (y=448) yuqorida joylashadi
+		spawn_origin = Vector2(global_position.x + 28.0 * float(_facing_dir), floor_y - 144.0)
+	elif absf(_player_ref.global_position.x - global_position.x) < 90.0:
 		spawn_origin = Vector2(global_position.x + 24.0 * float(_facing_dir), muzzle.global_position.y)
 
-	var base_dir: Vector2 = (_player_ref.global_position - spawn_origin).normalized()
+	var target_point: Vector2 = _player_ref.global_position + (Vector2(0.0, -4.0) if player_elevated else Vector2.ZERO)
+	var base_dir: Vector2 = (target_point - spawn_origin).normalized()
 	if base_dir.is_zero_approx():
 		base_dir = Vector2(float(_facing_dir), 0.0)
+	_play_sfx(&"boss_plasma_fire", spawn_origin)
 	for i in range(count):
 		var spread_angle: float = 0.0
 		if count > 1:
 			spread_angle = (float(i) - float(count - 1) * 0.5) * 0.16
 		_spawn_boss_projectile(spawn_origin, base_dir.rotated(spread_angle), speed, 18)
 
-	await get_tree().create_timer(0.28).timeout
+	await get_tree().create_timer(0.28, false).timeout
 
 
 func _do_laser_beam(warn_time: float, active_time: float, expected_serial: int) -> void:
 	current_state = BossState.ATTACK
 	velocity = Vector2.ZERO
+	action_timer.stop()
+	_laser_active = false
+	_stop_laser_loop()
+	laser_beam.visible = false
+	laser_shape.set_deferred("disabled", true)
+	laser_area.scale = Vector2.ONE
+	var locked_angle: float = 0.0 if _facing_dir > 0 else PI
+	if _ensure_player_ref() and not _player_ref.health_component.is_dead():
+		var aim_target: Vector2
+		if _player_ref.global_position.y < floor_y - 80.0:
+			aim_target = _player_ref.global_position + Vector2(0.0, -4.0)
+		else:
+			aim_target = Vector2(_player_ref.global_position.x, minf(_player_ref.global_position.y - 6.0, floor_y - 46.0))
+		_face_dir(1 if aim_target.x >= global_position.x else -1)
+		locked_angle = (aim_target - laser_area.global_position).angle()
+	laser_area.rotation = locked_angle
+
 	animated_sprite.play(&"laser_charge")
 	_set_laser_warning_visible(true)
-	await get_tree().create_timer(warn_time).timeout
+	_play_sfx(&"boss_laser_charge", muzzle.global_position)
+	await get_tree().create_timer(warn_time, false).timeout
 	_set_laser_warning_visible(false)
 	if expected_serial != _action_serial or current_state != BossState.ATTACK or health_component.is_dead() or not is_instance_valid(self):
 		return
 
+	laser_area.rotation = locked_angle
 	animated_sprite.play(&"laser_fire")
 	laser_beam.visible = true
 	laser_shape.set_deferred("disabled", false)
 	_laser_active = true
+	_play_sfx(&"boss_laser_fire", muzzle.global_position)
+	_start_laser_loop()
 	for body in laser_area.get_overlapping_bodies():
 		if body is Player:
 			(body as Player).take_damage(22, Vector2(_facing_dir, -0.3))
 	_trigger_camera_shake(2.2, 0.2)
-	await get_tree().create_timer(active_time).timeout
+	await get_tree().create_timer(active_time, false).timeout
 
 	_laser_active = false
+	_stop_laser_loop()
 	laser_beam.visible = false
 	laser_shape.set_deferred("disabled", true)
-	if expected_serial != _action_serial:
+	if expected_serial != _action_serial or current_state == BossState.DEAD or health_component.is_dead():
 		return
+	_play_sfx(&"boss_laser_end", muzzle.global_position)
 
 
 func _do_ground_slam(expected_serial: int) -> void:
 	current_state = BossState.ATTACK
 	velocity = Vector2.ZERO
 	animated_sprite.play(&"ground_slam")
+	_play_sfx(&"boss_slam_windup", global_position)
 	_trigger_hit_flash(0.42, 0.30, Color(1.0, 0.45, 0.18, 1.0))
 
 	_kill_slam_tween()
@@ -531,8 +640,14 @@ func _do_ground_slam(expected_serial: int) -> void:
 		return
 	global_position.y = floor_y
 	if _are_vfx_enabled():
+		slam_particles.amount = 22 if _get_vfx_quality() >= 2 else 12
 		slam_particles.restart()
-	_trigger_camera_shake(4.0, 0.22)
+	_play_sfx(&"boss_slam_impact", global_position)
+	if current_phase == Phase.PHASE_3_OVERLOAD:
+		_play_sfx(&"boss_overload_attack", global_position)
+	GameFeel.trigger_hitstop(self, 0.040, 0.92)
+	GameFeel.trigger_impact(self, global_position + Vector2(0.0, -8.0), Vector2.UP, &"boss_slam")
+	_trigger_camera_shake(6.0, 0.18)
 
 	# Yaqin masofadagi zarba + chap va o'ngga sakrab o'tiladigan yer zarbasi snaryadlari
 	if _ensure_player_ref() and not _player_ref.health_component.is_dead():
@@ -544,7 +659,7 @@ func _do_ground_slam(expected_serial: int) -> void:
 
 	_spawn_boss_projectile(Vector2(global_position.x - 36.0, floor_y - 16.0), Vector2.LEFT, 330.0, 22)
 	_spawn_boss_projectile(Vector2(global_position.x + 36.0, floor_y - 16.0), Vector2.RIGHT, 330.0, 22)
-	await get_tree().create_timer(0.24).timeout
+	await get_tree().create_timer(0.24, false).timeout
 
 
 func _do_summon_drone(expected_serial: int) -> void:
@@ -552,13 +667,19 @@ func _do_summon_drone(expected_serial: int) -> void:
 	velocity = Vector2.ZERO
 	animated_sprite.play(&"laser_charge")
 	_trigger_hit_flash(0.38, 0.25, Color(1.0, 0.25, 0.72, 1.0))
-	await get_tree().create_timer(0.22).timeout
+	await get_tree().create_timer(0.22, false).timeout
 	if expected_serial != _action_serial or current_state != BossState.ATTACK or health_component.is_dead() or not is_instance_valid(self):
+		return
+	if _active_drones >= 2:
 		return
 	_active_drones += 1
 	var offset_x: float = -120.0 if _active_drones % 2 == 1 else 120.0
-	summon_drone_requested.emit(Vector2(clampf(global_position.x + offset_x, arena_left_x + 100.0, arena_right_x - 100.0), floor_y - 220.0))
-	await get_tree().create_timer(0.25).timeout
+	var spawn_x: float = clampf(global_position.x + offset_x, arena_left_x + 100.0, arena_right_x - 100.0)
+	if _player_ref != null and is_instance_valid(_player_ref) and absf(spawn_x - _player_ref.global_position.x) < 90.0:
+		spawn_x = clampf(global_position.x - offset_x, arena_left_x + 100.0, arena_right_x - 100.0)
+	_play_sfx(&"boss_drone_summon", global_position)
+	summon_drone_requested.emit(Vector2(spawn_x, floor_y - 220.0))
+	await get_tree().create_timer(0.25, false).timeout
 
 
 func _spawn_boss_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: int) -> void:
@@ -574,13 +695,18 @@ func _spawn_boss_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: in
 func _clear_temp_effects() -> void:
 	for n in _active_temp_nodes:
 		if is_instance_valid(n):
-			n.queue_free()
+			if n.has_method("recycle_immediately"):
+				n.recycle_immediately()
+			else:
+				n.queue_free()
 	_active_temp_nodes.clear()
 
 
 func _on_damaged(_amount: int, _knockback_dir: Vector2) -> void:
 	if current_state == BossState.DEAD:
 		return
+	if health_component.current_health > 0 and not health_component.is_dead():
+		_play_sfx(&"boss_hurt", global_position)
 	_trigger_hit_flash(0.88, 0.12, Color(1.0, 0.85, 0.90, 1.0))
 	if current_state in [BossState.IDLE, BossState.MOVE] and _hurt_anim_cooldown <= 0.0 and not _hurt_anim_playing:
 		_hurt_anim_playing = true
@@ -595,7 +721,9 @@ func _on_died() -> void:
 	_death_handled = true
 	current_state = BossState.DEAD
 	action_timer.stop()
+	_stop_laser_loop()
 	_kill_active_tweens()
+	_clear_temp_effects()
 	global_position.y = floor_y
 	velocity = Vector2.ZERO
 	_hurt_anim_playing = false
@@ -604,7 +732,9 @@ func _on_died() -> void:
 	_set_laser_warning_visible(false)
 	laser_beam.visible = false
 	core_aura.emitting = false
+	core_aura.visible = false
 	phase_sparks.emitting = false
+	phase_sparks.visible = false
 	laser_shape.set_deferred("disabled", true)
 	melee_shape.set_deferred("disabled", true)
 	contact_shape.set_deferred("disabled", true)
@@ -612,14 +742,29 @@ func _on_died() -> void:
 	animated_sprite.modulate = Color.WHITE
 	if _boss_material != null:
 		_boss_material.set_shader_parameter(&"hit_flash", 0.0)
+	boss_death_started.emit()
 	animated_sprite.play(&"death")
-	if _are_vfx_enabled():
+	_play_sfx(&"boss_death", global_position)
+	var death_q: int = _get_vfx_quality()
+	if death_q > 0:
+		death_burst.amount = 32 if death_q >= 2 else 18
 		death_burst.restart()
-	_trigger_camera_shake(6.0, 0.4)
+	GameFeel.trigger_hitstop(self, 0.060, 0.95)
+	GameFeel.trigger_death_feedback(self, global_position + Vector2(0.0, -68.0), &"boss")
+	_trigger_camera_shake(9.0, 0.35)
+	var explosion_pos: Vector2 = global_position
+	var tree_ref: SceneTree = get_tree()
+	if tree_ref != null:
+		tree_ref.create_timer(0.32, false).timeout.connect(func() -> void:
+			if has_node("/root/AudioManager") and is_instance_valid(self) and current_state == BossState.DEAD:
+				AudioManager.play_sfx_at(&"boss_explosion", explosion_pos)
+		, CONNECT_ONE_SHOT)
 
 
 func _apply_phase_visuals(phase: Phase) -> void:
-	var vfx_on: bool = _are_vfx_enabled()
+	var q: int = _get_vfx_quality()
+	var is_live_boss: bool = current_state != BossState.DORMANT and current_state != BossState.DEAD
+	var vfx_on: bool = q > 0 and is_live_boss
 	match phase:
 		Phase.PHASE_2_ATTACK:
 			_set_boss_palette(
@@ -632,7 +777,8 @@ func _apply_phase_visuals(phase: Phase) -> void:
 				0.94
 			)
 			core_aura.color = Color(1.0, 0.12, 0.48, 0.78)
-			core_aura.amount = 10
+			core_aura.amount = 10 if q >= 2 else 5
+			core_aura.visible = vfx_on
 			core_aura.emitting = vfx_on
 			laser_warning_glow.color = Color(1.0, 0.12, 0.50, 0.28)
 			laser_warning.color = Color(1.0, 0.35, 0.68, 0.92)
@@ -643,6 +789,7 @@ func _apply_phase_visuals(phase: Phase) -> void:
 			laser_beam_core.offset_top = 8.0
 			laser_beam_core.offset_bottom = 16.0
 			phase_sparks.emitting = false
+			phase_sparks.visible = false
 		Phase.PHASE_3_OVERLOAD:
 			_set_boss_palette(
 				Color(0.14, 0.05, 0.05, 1.0),
@@ -654,7 +801,8 @@ func _apply_phase_visuals(phase: Phase) -> void:
 				0.96
 			)
 			core_aura.color = Color(1.0, 0.42, 0.08, 0.88)
-			core_aura.amount = 12
+			core_aura.amount = 12 if q >= 2 else 6
+			core_aura.visible = vfx_on
 			core_aura.emitting = vfx_on
 			laser_warning_glow.color = Color(1.0, 0.35, 0.05, 0.32)
 			laser_warning.color = Color(1.0, 0.68, 0.22, 0.95)
@@ -664,6 +812,8 @@ func _apply_phase_visuals(phase: Phase) -> void:
 			laser_beam.offset_bottom = 14.0
 			laser_beam_core.offset_top = 9.0
 			laser_beam_core.offset_bottom = 19.0
+			phase_sparks.amount = 16 if q >= 2 else 9
+			phase_sparks.visible = vfx_on
 			phase_sparks.emitting = vfx_on
 		_:
 			_set_boss_palette(
@@ -676,7 +826,8 @@ func _apply_phase_visuals(phase: Phase) -> void:
 				0.75
 			)
 			core_aura.color = Color(0.00, 0.88, 1.00, 0.65)
-			core_aura.amount = 8
+			core_aura.amount = 8 if q >= 2 else 4
+			core_aura.visible = vfx_on
 			core_aura.emitting = vfx_on
 			laser_warning_glow.color = Color(0.00, 0.85, 1.00, 0.24)
 			laser_warning.color = Color(1.0, 0.55, 0.20, 0.85)
@@ -714,14 +865,16 @@ func _trigger_hit_flash(strength: float, duration: float, color: Color) -> void:
 		return
 	if _flash_tween and _flash_tween.is_running():
 		_flash_tween.kill()
+	var reduced_flash: bool = has_node("/root/SettingsManager") and SettingsManager.reduced_flash
+	var effective_strength: float = minf(strength, 0.42) if reduced_flash else strength
 	_boss_material.set_shader_parameter(&"flash_color", color)
-	_boss_material.set_shader_parameter(&"hit_flash", strength)
+	_boss_material.set_shader_parameter(&"hit_flash", effective_strength)
 	_flash_tween = create_tween()
 	_flash_tween.tween_method(
 		func(val: float) -> void:
 			if _boss_material != null:
 				_boss_material.set_shader_parameter(&"hit_flash", val),
-		strength,
+		effective_strength,
 		0.0,
 		duration
 	)
@@ -742,17 +895,31 @@ func _set_laser_warning_visible(is_visible: bool) -> void:
 
 
 func _on_visual_effects_changed(_level: int) -> void:
-	if current_state == BossState.DEAD:
+	if current_state == BossState.DEAD or current_state == BossState.DORMANT:
 		core_aura.emitting = false
+		core_aura.visible = false
 		phase_sparks.emitting = false
+		phase_sparks.visible = false
 		return
-	var vfx_on: bool = _are_vfx_enabled()
+	var q: int = _get_vfx_quality()
+	var vfx_on: bool = q > 0
+	core_aura.amount = (12 if current_phase == Phase.PHASE_3_OVERLOAD else (10 if current_phase == Phase.PHASE_2_ATTACK else 8)) if q >= 2 else 5
+	core_aura.visible = vfx_on
 	core_aura.emitting = vfx_on
-	phase_sparks.emitting = vfx_on and current_phase == Phase.PHASE_3_OVERLOAD
+	phase_sparks.amount = 16 if q >= 2 else 9
+	var sparks_on: bool = vfx_on and current_phase == Phase.PHASE_3_OVERLOAD
+	phase_sparks.visible = sparks_on
+	phase_sparks.emitting = sparks_on
+
+
+func _get_vfx_quality() -> int:
+	if has_node("/root/SettingsManager"):
+		return clampi(SettingsManager.visual_effects, 0, 2)
+	return 2
 
 
 func _are_vfx_enabled() -> bool:
-	return not has_node("/root/SettingsManager") or SettingsManager.visual_effects > 0
+	return _get_vfx_quality() > 0
 
 
 func _kill_active_tweens() -> void:
@@ -773,18 +940,7 @@ func _kill_warn_tween() -> void:
 
 
 func _trigger_camera_shake(strength: float, duration: float) -> void:
-	if _player_ref == null or not is_instance_valid(_player_ref) or _player_ref.camera == null:
-		return
-	if not _are_vfx_enabled():
-		return
-	var cam: Camera2D = _player_ref.camera
-	var shake: Tween = create_tween()
-	var steps: int = 5
-	var step_t: float = duration / float(steps)
-	for _i in range(steps - 1):
-		var off := Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
-		shake.tween_property(cam, "offset", off, step_t)
-	shake.tween_property(cam, "offset", Vector2.ZERO, step_t)
+	GameFeel.trigger_camera_shake(self, strength, duration)
 
 
 func _on_animation_finished() -> void:
@@ -796,3 +952,29 @@ func _on_animation_finished() -> void:
 		_defeat_emitted = true
 		boss_defeated.emit(score_reward)
 		queue_free()
+
+
+func _try_melee_hit_player(target: Player) -> bool:
+	var melee_dmg: int = melee_damage + (4 if current_phase == Phase.PHASE_3_OVERLOAD else 0)
+	if target.take_damage(melee_dmg, Vector2(_facing_dir, -0.35)):
+		_melee_hit_applied = true
+		_play_sfx(&"boss_melee_hit", target.global_position)
+		return true
+	return false
+
+
+func _start_laser_loop() -> void:
+	if has_node("/root/AudioManager"):
+		if AudioManager.start_loop_2d(&"boss_laser_loop", LASER_LOOP_TOKEN, muzzle.global_position):
+			_was_laser_loop_active = true
+
+
+func _stop_laser_loop() -> void:
+	if _was_laser_loop_active and has_node("/root/AudioManager"):
+		AudioManager.stop_loop_2d(LASER_LOOP_TOKEN)
+	_was_laser_loop_active = false
+
+
+func _play_sfx(sound_id: StringName, world_pos: Vector2) -> void:
+	if has_node("/root/AudioManager"):
+		AudioManager.play_sfx_at(sound_id, world_pos)

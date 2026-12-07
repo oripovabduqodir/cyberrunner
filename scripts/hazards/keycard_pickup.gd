@@ -13,15 +13,43 @@ signal keycard_collected(keycard_id: String)
 var _base_y: float = 0.0
 var _time: float = 0.0
 var _collected: bool = false
+var _on_screen: bool = false
+var _screen_notifier: VisibleOnScreenNotifier2D = null
 
 
 func _ready() -> void:
 	_base_y = sprite.position.y
 	body_entered.connect(_on_body_entered)
+	_screen_notifier = VisibleOnScreenNotifier2D.new()
+	_screen_notifier.rect = Rect2(-28.0, -28.0, 56.0, 56.0)
+	_screen_notifier.screen_entered.connect(_on_screen_entered)
+	_screen_notifier.screen_exited.connect(_on_screen_exited)
+	add_child(_screen_notifier)
+	set_process(false)
+	call_deferred(&"_sync_screen_visibility")
+
+
+func _sync_screen_visibility() -> void:
+	if _collected or not is_instance_valid(_screen_notifier):
+		return
+	_on_screen = _screen_notifier.is_on_screen()
+	set_process(_on_screen)
+
+
+func _on_screen_entered() -> void:
+	_on_screen = true
+	if not _collected:
+		set_process(true)
+
+
+func _on_screen_exited() -> void:
+	_on_screen = false
+	set_process(false)
 
 
 func _process(delta: float) -> void:
-	if _collected:
+	if _collected or not _on_screen:
+		set_process(false)
 		return
 	_time += delta * 3.2
 	sprite.position.y = _base_y + sin(_time) * 5.0
@@ -34,6 +62,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	_collected = true
+	set_process(false)
 	collision_shape.set_deferred("disabled", true)
 	keycard_collected.emit(keycard_id)
 

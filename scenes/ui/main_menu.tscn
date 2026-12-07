@@ -1,14 +1,14 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://dp1pvtpi4if1e"]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b3oplpx3dvf8e" path="res://scripts/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Theme" path="res://resources/cyberpunk_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/cyber_background.tscn" id="3_bg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/cyber_button.tscn" id="4_btn"]
 [ext_resource type="SpriteFrames" path="res://resources/player_sprite_frames.tres" id="5_hero"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/neon_city/IndustrialTile_55.png" id="6_plat_l"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/neon_city/IndustrialTile_56.png" id="7_plat_m"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/neon_city/IndustrialTile_57.png" id="8_plat_r"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/neon_city/IndustrialTile_02.png" id="9_plat_fill"]
+[ext_resource type="Texture2D" uid="uid://bqqfjuuwbhdr5" path="res://assets/tilesets/neon_city/IndustrialTile_55.png" id="6_plat_l"]
+[ext_resource type="Texture2D" uid="uid://c54ytfacgsb5h" path="res://assets/tilesets/neon_city/IndustrialTile_56.png" id="7_plat_m"]
+[ext_resource type="Texture2D" uid="uid://i6icfwm1c5db" path="res://assets/tilesets/neon_city/IndustrialTile_57.png" id="8_plat_r"]
+[ext_resource type="Texture2D" uid="uid://u3rv0oxypef2" path="res://assets/tilesets/neon_city/IndustrialTile_02.png" id="9_plat_fill"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
 content_margin_left = 12.0
@@ -19,7 +19,7 @@ bg_color = Color(0, 0.941176, 1, 0.12)
 border_width_left = 2
 border_color = Color(0, 0.941176, 1, 0.9)
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1081370886]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,10 +29,10 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="CyberBackground" parent="." instance=ExtResource("3_bg")]
+[node name="CyberBackground" parent="." unique_id=406710458 instance=ExtResource("3_bg")]
 layout_mode = 1
 
-[node name="MenuBackdrop" type="ColorRect" parent="."]
+[node name="MenuBackdrop" type="ColorRect" parent="." unique_id=1499098114]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -41,69 +41,69 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0313726, 0.0431373, 0.0862745, 0.52)
 
-[node name="HeroPlatform" type="Node2D" parent="."]
+[node name="HeroPlatform" type="Node2D" parent="." unique_id=443994605]
 position = Vector2(970, 538)
 
-[node name="TopL" type="Sprite2D" parent="HeroPlatform"]
+[node name="TopL" type="Sprite2D" parent="HeroPlatform" unique_id=1415578416]
 texture_filter = 1
 position = Vector2(-96, 32)
 scale = Vector2(2, 2)
 texture = ExtResource("6_plat_l")
 
-[node name="TopM1" type="Sprite2D" parent="HeroPlatform"]
+[node name="TopM1" type="Sprite2D" parent="HeroPlatform" unique_id=1106766825]
 texture_filter = 1
 position = Vector2(-32, 32)
 scale = Vector2(2, 2)
 texture = ExtResource("7_plat_m")
 
-[node name="TopM2" type="Sprite2D" parent="HeroPlatform"]
+[node name="TopM2" type="Sprite2D" parent="HeroPlatform" unique_id=521556482]
 texture_filter = 1
 position = Vector2(32, 32)
 scale = Vector2(2, 2)
 texture = ExtResource("7_plat_m")
 
-[node name="TopR" type="Sprite2D" parent="HeroPlatform"]
+[node name="TopR" type="Sprite2D" parent="HeroPlatform" unique_id=1349067602]
 texture_filter = 1
 position = Vector2(96, 32)
 scale = Vector2(2, 2)
 texture = ExtResource("8_plat_r")
 
-[node name="FillL" type="Sprite2D" parent="HeroPlatform"]
+[node name="FillL" type="Sprite2D" parent="HeroPlatform" unique_id=382554949]
 texture_filter = 1
 position = Vector2(-96, 96)
 scale = Vector2(2, 2)
 texture = ExtResource("9_plat_fill")
 
-[node name="FillM1" type="Sprite2D" parent="HeroPlatform"]
+[node name="FillM1" type="Sprite2D" parent="HeroPlatform" unique_id=806840452]
 texture_filter = 1
 position = Vector2(-32, 96)
 scale = Vector2(2, 2)
 texture = ExtResource("9_plat_fill")
 
-[node name="FillM2" type="Sprite2D" parent="HeroPlatform"]
+[node name="FillM2" type="Sprite2D" parent="HeroPlatform" unique_id=1390116516]
 texture_filter = 1
 position = Vector2(32, 96)
 scale = Vector2(2, 2)
 texture = ExtResource("9_plat_fill")
 
-[node name="FillR" type="Sprite2D" parent="HeroPlatform"]
+[node name="FillR" type="Sprite2D" parent="HeroPlatform" unique_id=2024125455]
 texture_filter = 1
 position = Vector2(96, 96)
 scale = Vector2(2, 2)
 texture = ExtResource("9_plat_fill")
 
-[node name="HeroShowcase" type="AnimatedSprite2D" parent="."]
+[node name="HeroShowcase" type="AnimatedSprite2D" parent="." unique_id=1264526360]
 modulate = Color(0.95, 0.99, 1, 1)
 texture_filter = 1
 position = Vector2(970, 440)
 scale = Vector2(4.2, 4.2)
-offset = Vector2(12, 0)
 sprite_frames = ExtResource("5_hero")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(12, 0)
 flip_h = true
 
-[node name="SafeArea" type="MarginContainer" parent="."]
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1340988996]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -115,29 +115,29 @@ theme_override_constants/margin_top = 42
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 28
 
-[node name="MainContainer" type="VBoxContainer" parent="SafeArea"]
+[node name="MainContainer" type="VBoxContainer" parent="SafeArea" unique_id=5605461]
 layout_mode = 2
 theme_override_constants/separation = 26
 
-[node name="TopStatusRow" type="HBoxContainer" parent="SafeArea/MainContainer"]
+[node name="TopStatusRow" type="HBoxContainer" parent="SafeArea/MainContainer" unique_id=629754768]
 layout_mode = 2
 
-[node name="StatusLabel" type="Label" parent="SafeArea/MainContainer/TopStatusRow"]
+[node name="StatusLabel" type="Label" parent="SafeArea/MainContainer/TopStatusRow" unique_id=296115910]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_status")
-text = "YEAR 2077 — SYSTEM ONLINE"
+text = "2077-YIL — TIZIM ONLAYN"
 
-[node name="HeaderBox" type="VBoxContainer" parent="SafeArea/MainContainer"]
+[node name="HeaderBox" type="VBoxContainer" parent="SafeArea/MainContainer" unique_id=471066154]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="LogoWrapper" type="Control" parent="SafeArea/MainContainer/HeaderBox"]
+[node name="LogoWrapper" type="Control" parent="SafeArea/MainContainer/HeaderBox" unique_id=1561824881]
 custom_minimum_size = Vector2(720, 82)
 layout_mode = 2
 
-[node name="LogoGlitch" type="Label" parent="SafeArea/MainContainer/HeaderBox/LogoWrapper"]
+[node name="LogoGlitch" type="Label" parent="SafeArea/MainContainer/HeaderBox/LogoWrapper" unique_id=1299570161]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 2.0
@@ -147,7 +147,7 @@ theme_override_colors/font_color = Color(1, 0, 0.498039, 0.72)
 theme_override_font_sizes/font_size = 64
 text = "CYBER RUNNER"
 
-[node name="LogoMain" type="Label" parent="SafeArea/MainContainer/HeaderBox/LogoWrapper"]
+[node name="LogoMain" type="Label" parent="SafeArea/MainContainer/HeaderBox/LogoWrapper" unique_id=360420338]
 layout_mode = 0
 offset_right = 720.0
 offset_bottom = 80.0
@@ -158,55 +158,55 @@ theme_override_constants/shadow_offset_y = 4
 theme_override_font_sizes/font_size = 64
 text = "CYBER RUNNER"
 
-[node name="Subtitle" type="Label" parent="SafeArea/MainContainer/HeaderBox"]
+[node name="Subtitle" type="Label" parent="SafeArea/MainContainer/HeaderBox" unique_id=2084875923]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.498039, 1)
 theme_override_font_sizes/font_size = 20
-text = "THE LAST RESISTANCE"
+text = "SO‘NGGI QARSHILIK"
 
-[node name="SpacerTop" type="Control" parent="SafeArea/MainContainer"]
+[node name="SpacerTop" type="Control" parent="SafeArea/MainContainer" unique_id=1671463039]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="MenuButtons" type="VBoxContainer" parent="SafeArea/MainContainer"]
+[node name="MenuButtons" type="VBoxContainer" parent="SafeArea/MainContainer" unique_id=1306365939]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 14
 
-[node name="PlayButton" parent="SafeArea/MainContainer/MenuButtons" instance=ExtResource("4_btn")]
+[node name="PlayButton" parent="SafeArea/MainContainer/MenuButtons" unique_id=111206438 instance=ExtResource("4_btn")]
 layout_mode = 2
-text = "PLAY GAME"
+text = "O‘YNASH"
 
-[node name="SelectLevelButton" parent="SafeArea/MainContainer/MenuButtons" instance=ExtResource("4_btn")]
+[node name="SelectLevelButton" parent="SafeArea/MainContainer/MenuButtons" unique_id=1358592183 instance=ExtResource("4_btn")]
 layout_mode = 2
-text = "SELECT LEVEL"
+text = "DARAJANI TANLASH"
 
-[node name="SettingsButton" parent="SafeArea/MainContainer/MenuButtons" instance=ExtResource("4_btn")]
+[node name="SettingsButton" parent="SafeArea/MainContainer/MenuButtons" unique_id=2093269899 instance=ExtResource("4_btn")]
 layout_mode = 2
-text = "SETTINGS"
+text = "SOZLAMALAR"
 
-[node name="CreditsButton" parent="SafeArea/MainContainer/MenuButtons" instance=ExtResource("4_btn")]
+[node name="CreditsButton" parent="SafeArea/MainContainer/MenuButtons" unique_id=1532677006 instance=ExtResource("4_btn")]
 layout_mode = 2
-text = "CREDITS"
+text = "MUALLIFLAR"
 
-[node name="ExitButton" parent="SafeArea/MainContainer/MenuButtons" instance=ExtResource("4_btn")]
+[node name="ExitButton" parent="SafeArea/MainContainer/MenuButtons" unique_id=1373884296 instance=ExtResource("4_btn")]
 layout_mode = 2
-text = "EXIT GAME"
+text = "CHIQISH"
 
-[node name="BottomSpacer" type="Control" parent="SafeArea/MainContainer"]
+[node name="BottomSpacer" type="Control" parent="SafeArea/MainContainer" unique_id=1618094110]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="FooterRow" type="HBoxContainer" parent="SafeArea/MainContainer"]
+[node name="FooterRow" type="HBoxContainer" parent="SafeArea/MainContainer" unique_id=118032307]
 layout_mode = 2
 
-[node name="VersionLabel" type="Label" parent="SafeArea/MainContainer/FooterRow"]
+[node name="VersionLabel" type="Label" parent="SafeArea/MainContainer/FooterRow" unique_id=1114860779]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.72, 0.86, 0.8)
 theme_override_font_sizes/font_size = 14
-text = "v0.1.0"
+text = "v1.0.1"
 
-[node name="ExitOverlay" type="ColorRect" parent="."]
+[node name="ExitOverlay" type="ColorRect" parent="." unique_id=1958876102]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -216,7 +216,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.02, 0.05, 0.78)
 
-[node name="Center" type="CenterContainer" parent="ExitOverlay"]
+[node name="Center" type="CenterContainer" parent="ExitOverlay" unique_id=962680968]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -224,44 +224,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ConfirmPanel" type="PanelContainer" parent="ExitOverlay/Center"]
+[node name="ConfirmPanel" type="PanelContainer" parent="ExitOverlay/Center" unique_id=622949539]
 custom_minimum_size = Vector2(460, 210)
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="ExitOverlay/Center/ConfirmPanel"]
+[node name="Margin" type="MarginContainer" parent="ExitOverlay/Center/ConfirmPanel" unique_id=515765199]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="ExitOverlay/Center/ConfirmPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ExitOverlay/Center/ConfirmPanel/Margin" unique_id=1356077036]
 layout_mode = 2
 theme_override_constants/separation = 26
 alignment = 1
 
-[node name="QuestionLabel" type="Label" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox"]
+[node name="QuestionLabel" type="Label" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox" unique_id=1334024904]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 theme_override_font_sizes/font_size = 20
-text = "ARE YOU SURE YOU WANT TO EXIT?"
+text = "O‘YINDAN CHIQISHNI XOHLAYSIZMI?"
 horizontal_alignment = 1
 
-[node name="ButtonsRow" type="HBoxContainer" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox"]
+[node name="ButtonsRow" type="HBoxContainer" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox" unique_id=1520147034]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="YesButton" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox/ButtonsRow" instance=ExtResource("4_btn")]
+[node name="YesButton" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox/ButtonsRow" unique_id=468241181 instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(160, 50)
 layout_mode = 2
-text = "YES"
+text = "HA"
 
-[node name="CancelButton" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox/ButtonsRow" instance=ExtResource("4_btn")]
+[node name="CancelButton" parent="ExitOverlay/Center/ConfirmPanel/Margin/VBox/ButtonsRow" unique_id=2022158350 instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(160, 50)
 layout_mode = 2
-text = "CANCEL"
+text = "BEKOR QILISH"
 
-[node name="GlitchTimer" type="Timer" parent="."]
+[node name="GlitchTimer" type="Timer" parent="." unique_id=1845943798]
 wait_time = 2.8
 autostart = true

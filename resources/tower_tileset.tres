@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=5 format=3]
+[gd_resource type="TileSet" load_steps=7 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/tilesets/secret_lab/power_station_tileset.png" id="1_ps"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/neon_city/IndustrialTile_74.png" id="2_cat_l"]
@@ -36,9 +36,25 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -2, -16, -2)
 
+[sub_resource type="TileSetAtlasSource" id="Src_cat_l_ow"]
+texture = ExtResource("2_cat_l")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -2, -16, -2)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSetAtlasSource" id="Src_cat_m_ow"]
+texture = ExtResource("3_cat_m")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -2, -16, -2)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("Src_tower")
 sources/1 = SubResource("Src_cat_l")
 sources/2 = SubResource("Src_cat_m")
+sources/3 = SubResource("Src_cat_l_ow")
+sources/4 = SubResource("Src_cat_m_ow")

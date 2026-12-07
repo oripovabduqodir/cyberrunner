@@ -52,25 +52,25 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
 theme_override_font_sizes/font_size = 32
-text = "GAME PAUSED"
+text = "PAUZA"
 horizontal_alignment = 1
 
 [node name="ResumeButton" parent="Center/MainPanel/Margin/VBox" instance=ExtResource("3_btn")]
 custom_minimum_size = Vector2(280, 50)
 layout_mode = 2
-text = "RESUME"
+text = "DAVOM ETISH"
 
 [node name="SettingsButton" parent="Center/MainPanel/Margin/VBox" instance=ExtResource("3_btn")]
 custom_minimum_size = Vector2(280, 50)
 layout_mode = 2
-text = "SETTINGS"
+text = "SOZLAMALAR"
 
 [node name="RestartButton" parent="Center/MainPanel/Margin/VBox" instance=ExtResource("3_btn")]
 custom_minimum_size = Vector2(280, 50)
 layout_mode = 2
-text = "RESTART LEVEL"
+text = "QAYTA BOSHLASH"
 
 [node name="MainMenuButton" parent="Center/MainPanel/Margin/VBox" instance=ExtResource("3_btn")]
 custom_minimum_size = Vector2(280, 50)
 layout_mode = 2
-text = "MAIN MENU"
+text = "ASOSIY MENYU"

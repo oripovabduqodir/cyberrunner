@@ -6,6 +6,8 @@ class_name MobileControls
 signal pause_requested
 
 @onready var safe_margin: MarginContainer = $SafeMargin
+@onready var left_area: Control = $SafeMargin/BottomRow/LeftArea
+@onready var right_area: Control = $SafeMargin/BottomRow/RightArea
 @onready var joystick: Control = $SafeMargin/BottomRow/LeftArea/VirtualJoystick
 @onready var fire_btn: MobileActionButton = $SafeMargin/BottomRow/RightArea/FireButton
 @onready var jump_btn: MobileActionButton = $SafeMargin/BottomRow/RightArea/JumpButton
@@ -15,6 +17,8 @@ signal pause_requested
 @onready var pause_btn: MobileActionButton = $SafeMargin/TopBar/PauseButton
 
 var _player_ref: Player = null
+var _effective_touch_scale: float = 1.0
+var _last_layout_signature: String = ""
 
 
 func _ready() -> void:
@@ -22,24 +26,43 @@ func _ready() -> void:
 	pause_btn.button_tapped.connect(func() -> void: pause_requested.emit())
 
 	SettingsManager.mobile_settings_changed.connect(_apply_settings)
-	get_viewport().size_changed.connect(_update_safe_area)
+	MobileInputManager.safe_area_changed.connect(_on_safe_area_changed)
+	MobileInputManager.touch_controls_reset_requested.connect(release_all_touch_controls)
+	get_viewport().size_changed.connect(_on_viewport_resized)
 
 	_apply_settings()
-	_update_safe_area()
 
 
 func bind_player(player: Player) -> void:
 	_player_ref = player
 
 
+func get_effective_touch_scale() -> float:
+	return _effective_touch_scale
+
+
+func release_all_touch_controls() -> void:
+	if joystick != null and joystick.has_method("force_release"):
+		joystick.call("force_release")
+	for btn in [fire_btn, jump_btn, dash_btn, slash_btn, reload_btn, pause_btn]:
+		if btn != null and btn.has_method("force_release"):
+			btn.call("force_release")
+	MobileInputManager.release_all_actions()
+
+
 func set_controls_visible(should_show: bool) -> void:
 	visible = should_show
 	if not should_show:
-		MobileInputManager.release_all_actions()
+		release_all_touch_controls()
+	else:
+		_update_safe_area(true)
+		if safe_margin != null:
+			safe_margin.queue_sort()
 
 
 func _process(_delta: float) -> void:
-	if not visible or _player_ref == null or not is_instance_valid(_player_ref):
+	var tree: SceneTree = get_tree()
+	if not visible or (tree != null and tree.paused) or _player_ref == null or not is_instance_valid(_player_ref):
 		return
 
 	# Dash energiya va cooldown indikatori
@@ -63,35 +86,53 @@ func _process(_delta: float) -> void:
 		fire_btn.set_resource_available(pistol.current_magazine > 0 or pistol.current_reserve > 0)
 
 
+func _on_viewport_resized() -> void:
+	release_all_touch_controls()
+	_update_safe_area()
+
+
+func _on_safe_area_changed(_margins: Dictionary) -> void:
+	_update_safe_area()
+
+
 func _apply_settings() -> void:
 	modulate.a = SettingsManager.touch_opacity
-	var s: float = SettingsManager.touch_scale
-	joystick.scale = Vector2(s, s)
-	$SafeMargin/BottomRow/RightArea.scale = Vector2(s, s)
 	set_controls_visible(SettingsManager.is_mobile_controls_active())
+	_update_safe_area(true)
 
 
-func _update_safe_area() -> void:
+func _update_safe_area(force: bool = false) -> void:
 	var vp_size: Vector2 = get_viewport_rect().size
 	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
 		return
 
-	var safe_rect := Rect2i(DisplayServer.get_display_safe_area())
-	var screen_size := Vector2(DisplayServer.screen_get_size())
-	var left_pad: int = 20
-	var right_pad: int = 20
-	var top_pad: int = 16
-	var bottom_pad: int = 16
+	var margins: Dictionary = MobileInputManager.apply_safe_margin_container(safe_margin, 20, 16, 20, 16, 8)
+	var ml: int = int(margins["left"])
+	var mt: int = int(margins["top"])
+	var mr: int = int(margins["right"])
+	var mb: int = int(margins["bottom"])
+	var req_scale: float = clampf(SettingsManager.touch_scale, 0.75, 1.35)
+	var sig: String = "%dx%d|%d:%d:%d:%d|%.3f" % [int(vp_size.x), int(vp_size.y), ml, mt, mr, mb, req_scale]
+	if sig == _last_layout_signature and not force:
+		return
+	_last_layout_signature = sig
 
-	if screen_size.x > 0.0 and screen_size.y > 0.0 and safe_rect.size.x > 0 and safe_rect.size.y > 0:
-		var scale_x: float = vp_size.x / screen_size.x
-		var scale_y: float = vp_size.y / screen_size.y
-		left_pad = maxi(20, int(float(safe_rect.position.x) * scale_x) + 12)
-		top_pad = maxi(16, int(float(safe_rect.position.y) * scale_y) + 8)
-		right_pad = maxi(20, int((screen_size.x - float(safe_rect.end.x)) * scale_x) + 12)
-		bottom_pad = maxi(16, int((screen_size.y - float(safe_rect.end.y)) * scale_y) + 8)
+	var safe_w: float = maxf(320.0, vp_size.x - float(ml + mr))
+	var safe_h: float = maxf(240.0, vp_size.y - float(mt + mb))
+	# Joystick (202 px from left margin) + RightArea (348 px from right margin) + gap >= 40 px
+	var max_fit_w: float = (safe_w - 40.0) / 550.0
+	# Top HUD/Boss height (146 px) + RightArea (276 px) + gap >= 16 px
+	var max_fit_h: float = (safe_h - 162.0) / 276.0
+	_effective_touch_scale = clampf(req_scale, 0.55, minf(req_scale, minf(max_fit_w, max_fit_h)))
 
-	safe_margin.add_theme_constant_override("margin_left", left_pad)
-	safe_margin.add_theme_constant_override("margin_right", right_pad)
-	safe_margin.add_theme_constant_override("margin_top", top_pad)
-	safe_margin.add_theme_constant_override("margin_bottom", bottom_pad)
+	joystick.pivot_offset = Vector2(0.0, joystick.size.y)
+	joystick.scale = Vector2(_effective_touch_scale, _effective_touch_scale)
+	right_area.pivot_offset = right_area.size
+	right_area.scale = Vector2(_effective_touch_scale, _effective_touch_scale)
+
+	# PauseButton sits directly to the left of TopRightPanel (width <= 274 px) inside SafeMargin
+	var right_hud_w: float = 274.0 if safe_w >= 860.0 else clampf(safe_w * 0.25, 220.0, 274.0)
+	pause_btn.offset_left = -(right_hud_w + 90.0)
+	pause_btn.offset_right = -(right_hud_w + 14.0)
+	pause_btn.offset_top = 4.0
+	pause_btn.offset_bottom = 76.0

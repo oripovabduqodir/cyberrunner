@@ -48,8 +48,77 @@ Quyidagi professional kiberpank pixel-art resurslari **CraftPix.net** paketlarid
   - `MainMenu` qahramon vitrinasi — `resources/player_sprite_frames.tres` (CraftPix Free License).
 - **Ommaviy Tarqatish Eslatmasi:** CraftPix bepul litsenziyasi ushbu resurslardan o‘yin loyihalarida foydalanishga ruxsat beradi; biroq xom PNG/sprite paketlarini alohida asset sifatida qayta sotish yoki tarqatish taqiqlanadi. Warped City resurslari CC0, Frost Guardian esa CC BY 4.0 (muallif ko‘rsatilgan holda o‘zgartirish va tijoriy foydalanish ruxsat etiladi) litsenziyalariga ega. Asl arxiv papkasi (`CYBER_RUNNER_Graphics_Reference/`) `.gitignore` orqali Git’dan chiqarilgan.
 
-## 2. Loyiha Ichidagi Original Resurslar
-- `assets/weapons/cyber_blade_slash.png`, `assets/weapons/plasma_projectile.png` (dushman snaryadi qismi) — Original
-- `assets/enemies/patrol_robot.png`, `attack_drone.png`, `security_turret.png`, `elite_robot.png`, `omega_x.png` — Original
-- `assets/tilesets/neon_city_tileset.png`, `neon_city_props.png`, `lab_tileset.png`, `hazards_sheet.png`, `pickups_sheet.png`, `checkpoint_sheet.png`, `security_gate.png` — Original
-- `assets/backgrounds/skyline_far.png`, `skyline_mid.png`, `neon_city_sky.png`, `neon_city_fg.png`, `lab_bg.png`, `tower_bg.png` — Original
+## 2. Loyiha Ichidagi Original va Tarixiy (Stage 8.5.1 Arxiv) Resurslar
+- **Faol Saqlangan (`KEEP`):**
+  - `assets/weapons/cyber_blade_slash.png` — Original (faol melee effekti)
+  - `assets/backgrounds/neon_city_fg.png` — Original (faol `NeonCity` foreground parallax)
+  - `assets/tilesets/neon_city/IndustrialTile_02.png`, `55.png`, `56.png`, `57.png` (`MainMenu`) va `74.png`, `75.png` (`tower_tileset.tres` / `FinalBattle`) — CraftPix Free License (`neon_city/` ichida saqlangan `6` ta faol source plitka)
+- **Stage 8.5.1 da Arxivga Ko‘chirilgan Ishlatilmayotgan Eski/Placeholder Fayllar (`ARCHIVE_UNUSED`, `30` PNG):**
+  - Arxiv manzili: `D:\Tizim\Cyber Runner_Backups\CYBER_RUNNER_REMOVED_ASSETS_851_20261203_202657` ([ASSET_CLEANUP_MANIFEST.md](ASSET_CLEANUP_MANIFEST.md))
+  - *Original fon va placeholderlar (`15` ta):* `backgrounds/lab_bg.png`, `neon_city_sky.png`, `skyline_far.png`, `skyline_mid.png`, `tower_bg.png`, `characters/player_cyber_warrior.png`, `player_placeholder.png`, `enemies/patrol_robot.png`, `attack_drone.png`, `security_turret.png`, `elite_robot.png`, `omega_x.png`, `tilesets/neon_city_tileset.png`, `neon_city_props.png`, `lab_tileset.png`, `weapons/plasma_pistol.png`, `plasma_projectile.png` (jami `17` ta original/legacy placeholder)
+  - *Warped City (CC0) ishlatilmagan FX variantlari (`4` ta):* `weapons/fx/enemy-shot-2.png`, `enemy-shot-3.png`, `shot-hit-2.png`, `shot-hit-3.png`
+  - *CraftPix `Industrial Zone Tileset` (`neon_city/` `9` ta legacy atlas manbalari):* `Box1.png`, `Fence1.png`, `IndustrialTile_03.png`, `04.png`, `05.png`, `06.png`, `11.png`, `79.png`, `80.png` *(barchasi faol `neon_city_atlas.png` tarkibida jamlangan; asl nusxalar arxiv va `CYBER_RUNNER_Graphics_Reference/` da saqlanadi)*
+
+## 3. Professional Audio va Soundtrack Resurslari (Stage 8.2.2–8.2.3.1)
+- **DavidKBD — Synthwave & Industrial Sci-Fi Soundtrack (Stage 8.2.2):**
+  - Muallif: **DavidKBD** (`https://davidkbd.itch.io/`)
+  - Litsenziya: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — `https://creativecommons.org/licenses/by/4.0/`
+  - Integratsiya qilingan fayllar (`assets/audio/music/`):
+    - `menu/electric_pulse_short.ogg` (*Electric Pulse — Synthwave Retro Futuristic Music Pack*, `01 - Electric Pulse-sort.ogg`, 82.91 s, 44.1 kHz Stereo OGG) — `MAIN_MENU` (Asosiy menyu, Level Select, Settings, Credits)
+    - `levels/electric_pulse_full.ogg` (*Electric Pulse — Synthwave Retro Futuristic Music Pack*, `01 - Electric Pulse-full.ogg`, 222.55 s, 44.1 kHz Stereo OGG) — `NEON_CITY` (Level 01)
+    - `boss/eternity_desolation_loop.ogg` (*Eternity Pack*, `01 - The desolation of a civilization - loop.ogg`, 238.59 s, 44.1 kHz Stereo OGG) — `SECRET_LABORATORY` (Level 02), `FINAL_BATTLE` (Level 03) va `BOSS_PHASE_01`–`03`
+  - O‘zgarishlar: Godot `.ogg.import` (`loop=true`) sozlandi va `AudioManager` orqali crossfade, `Music` bus va pause ducking (`-6 dB`) ga ulandi.
+- **Snake (F8 Studios / SnakeF8) — [ARXIVLANDI / ALMASHTIRILDI — Stage 8.5.3]:**
+  - *Holat:* Stage `8.2.3` dagi `7` ta Plasma Pistol / Shared WAV (`134,036` bayt) mahalliy papkada mustaqil `LICENSE.txt` bo‘lmagani sababli **Stage `8.5.3` da tashqi arxivga ko‘chirildi** (`D:\Tizim\Cyber Runner_Backups\CYBER_RUNNER_REPLACED_AUDIO_853_20261204_215543`) va quyidagi **100% CC0 Kenney** hosilalari bilan to‘liq almashtirildi ([AUDIO_REPLACEMENT_REPORT.md](AUDIO_REPLACEMENT_REPORT.md)).
+- **Kenney (Kenney Vleugels / www.kenney.nl) — To‘liq SFX Katalogi (`78` ta CC0 Mono 16-bit 44.1 kHz WAV):**
+  - Paketlar (`License.txt` har bir papkada tasdiqlangan): **Impact Sounds (1.0)** (130 ta `.ogg`), **RPG Audio** (52 ta `.ogg`), **Sci-Fi Sounds (1.0)** (73 ta `.ogg`), **Digital Audio** (63 ta `.ogg`).
+  - Litsenziya: **Creative Commons Zero (CC0 1.0 Public Domain)** — `http://creativecommons.org/publicdomain/zero/1.0/` (Shaxsiy, tijoriy loyihalarda foydalanish, binary APK va ochiq GitHub repoda qayta ishlash/tarqatish cheklovsiz ruxsat etilgan).
+  - **Plasma Pistol va Shared Impact (`7` ta — Stage `8.5.3` CC0 Almashtirish, `127,426` bayt):**
+    - `plasma_pistol/plasma_fire_01.wav` ← `kenney_sci-fi-sounds/Audio/laserSmall_002.ogg` (`0.260 s`, `22,976 B`)
+    - `plasma_pistol/plasma_fire_02.wav` ← `kenney_sci-fi-sounds/Audio/laserSmall_003.ogg` (`0.260 s`, `22,976 B`)
+    - `plasma_pistol/plasma_empty.wav` ← `kenney_impact-sounds/Audio/impactGeneric_light_001.ogg` (`0.110 s`, `9,746 B`)
+    - `plasma_pistol/plasma_reload.wav` ← `kenney_rpg-audio/Audio/beltHandle1.ogg` (`0.180 s`, `15,920 B`)
+    - `plasma_pistol/plasma_reload_complete.wav` ← `kenney_digital-audio/Audio/powerUp4.ogg` (`0.190 s`, `16,802 B`)
+    - `plasma_pistol/plasma_equip.wav` ← `kenney_sci-fi-sounds/Audio/doorOpen_001.ogg` (`0.280 s`, `24,740 B`)
+    - `shared/plasma_impact.wav` ← `kenney_impact-sounds/Audio/impactMetal_light_001.ogg` (`0.161 s`, `14,266 B`)
+  - **Player va Cyber Blade SFX (`20` ta — Stage `8.2.3.1`, `448,214` bayt):**
+    - `player/footsteps/player_footstep_01..04.wav` ← `kenney_impact-sounds/Audio/footstep_concrete_000..003.ogg` (trim `115 ms`, mono, HP `90 Hz`, LP `5200 Hz`, `+3 dB @ 1750 Hz`, fade, peak `0.72`)
+    - `player/movement/player_jump.wav` ← `kenney_rpg-audio/Audio/cloth2.ogg` (`48→44.1 kHz` mono, trim `210 ms`, HP `140 Hz`, LP `6500 Hz`, peak `0.78`)
+    - `player/movement/player_double_jump.wav` ← `kenney_digital-audio/Audio/phaserUp4.ogg` (mono, lead/tail trim `270 ms`, HP `120 Hz`, LP `4200 Hz`, peak `0.78`)
+    - `player/movement/player_land_01..03.wav` ← `kenney_sci-fi-sounds/Audio/impactMetal_000/002/004.ogg` (mono, trim `223–300 ms`, HP `45 Hz`, LP `8000 Hz`, peak `0.80`)
+    - `player/movement/player_dash.wav` ← `kenney_sci-fi-sounds/Audio/forceField_000.ogg` (mono, trim `360 ms`, `+2.5 dB @ 1100 Hz`, fade-out `110 ms`, peak `0.80`)
+    - `player/combat/player_hurt_01..02.wav` ← `kenney_impact-sounds/Audio/impactMetal_heavy_000/001.ogg` (mono, trim `170/240 ms`, peak `0.82`)
+    - `player/combat/player_death.wav` ← `kenney_digital-audio/Audio/spaceTrash1.ogg` (mono, lead/tail trim `880 ms`, LP `4800 Hz`, fade-out `160 ms`, peak `0.82`)
+    - `weapons/cyber_blade/blade_swing_01..02.wav` ← `kenney_rpg-audio/Audio/knifeSlice.ogg`, `knifeSlice2.ogg` (`48→44.1 kHz` mono, trim `346/370 ms`, HP `260 Hz`, peak `0.78`)
+    - `weapons/cyber_blade/blade_swing_03.wav` ← `kenney_sci-fi-sounds/Audio/laserSmall_001.ogg` (mono, trim `249 ms`, HP `220 Hz`, peak `0.78`)
+    - `weapons/cyber_blade/blade_hit_01..02.wav` ← `kenney_impact-sounds/Audio/impactMetal_light_000.ogg`, `impactGlass_light_000.ogg` (mono, trim `212/123 ms`, peak `0.82`)
+    - `weapons/cyber_blade/blade_equip.wav` ← `kenney_rpg-audio/Audio/metalLatch.ogg` (`48→44.1 kHz` mono, trim `180 ms`, peak `0.76`)
+    - `weapons/cyber_blade/blade_energy.wav` ← `kenney_digital-audio/Audio/powerUp5.ogg` (mono, trim `244 ms`, LP `6500 Hz`, peak `0.76`)
+- **Integratsiya qilinmagan fayllar (`CYBER_RUNNER_Audio_Reference/`):**
+  - `Retro_Cyberpunk_1.mp3` — muallif va litsenziya hujjati noma’lum (`ID3` faqat `2022`, `FL Studio 12`, `120 BPM`); litsenziya tasdiqlanmagani sababli **integratsiya qilinmadi** va original reference papkasida qoldirildi.
+  - `DavidKBD - Eternity Pack - 01 - The desolation of a civilization - oneshoot.ogg` — `loop.ogg` bilan bir xil musiqa bo‘lgani uchun takroriy 3.19 MB nusxa qo‘shilmadi.
+  - `Snake (F8 Studios)` xom fayllari (`Snake's Authentic Gun Sounds`) — faqat reference papkasida qoldirilgan va `.gitignore` orqali chiqarilgan.
+  - **Kenney (CC0 1.0) — Dushmanlar va OMEGA-X Boss SFX (`51` ta — Stage `8.2.4`, `1,858,652` bayt):**
+    - Integratsiya qilingan Mono 16-bit 44.1 kHz WAV fayllari (`51` ta fayl, jami `1,858,652` bayt):
+      - `enemies/patrol/` (`8` ta): *Impact Sounds* (`impactTin_medium_000..002`, `impactMetal_medium_003`, `impactPlate_light_000..001`) + *Digital Audio* (`pepSound3`, `spaceTrash2`)
+      - `enemies/elite/` (`8` ta): *Impact Sounds* (`impactPlate_heavy_000..002`, `impactPunch_heavy_001`, `impactPlate_medium_000, 003`) + *Digital Audio* (`phaserDown1`) + *Sci-Fi Sounds* (`explosionCrunch_000`)
+      - `enemies/drone/` (`5` ta): *Sci-Fi Sounds* (`spaceEngineSmall_001` seamless loop, `laserSmall_000`) + *Digital Audio* (`powerUp7`, `phaserDown3`, `spaceTrash4`)
+      - `enemies/turret/` (`5` ta): *Digital Audio* (`twoTone2`) + *RPG Audio* (`metalClick`) + *Sci-Fi Sounds* (`laserRetro_001`, `explosionCrunch_002`) + *Impact Sounds* (`impactMetal_light_002`)
+      - `enemies/shared/` (`1` ta): *Impact Sounds* (`impactGlass_heavy_000` — `enemy_projectile_impact.wav`)
+      - `boss/omega_x/movement/` (`3` ta): *Impact Sounds* (`impactPlate_heavy_003..004`, `impactPunch_heavy_002`)
+      - `boss/omega_x/phases/` (`4` ta): *Sci-Fi Sounds* (`doorOpen_000`, `forceField_002`) + *Digital Audio* (`powerUp1`, `zap1`)
+      - `boss/omega_x/attacks/` (`14` ta): *Digital Audio* (`phaserUp1`, `highUp`, `zapThreeToneUp`, `phaserDown2`, `powerUp8`, `powerUp12`) + *Sci-Fi Sounds* (`laserLarge_000/002/003`, `impactMetal_001`, `spaceEngineLow_000` seamless loop) + *Impact Sounds* (`impactPunch_heavy_000`, `impactMining_000/001`)
+      - `boss/omega_x/combat/` (`3` ta): *Impact Sounds* (`impactMining_002`) + *Digital Audio* (`lowThreeTone`) + *Sci-Fi Sounds* (`lowFrequency_explosion_000`)
+  - `Kenney` papkalaridagi qolgan mos audio fayllar **8.2.5 (Ambience)** va **8.2.6 (UI Audio)** bosqichlari uchun saqlab qo‘yildi (`AUDIO_ASSET_REQUIREMENTS.md` katalogiga qarang).
+  - Asl audio reference papkasi (`/CYBER_RUNNER_Audio_Reference/`) `.gitignore` orqali Git’dan chiqarilgan.
+- **8.4.2 Grafik Atlas Hosilasi (`neon_city_atlas.png`) & 8.5.1 Arxiv Eslatmasi:**
+  - `res://assets/tilesets/neon_city_atlas.png` (`144×144` px, lossless RGBA8, `SHA-256` va koord xaritasi [GRAPHICS_OPTIMIZATION_REPORT.md](GRAPHICS_OPTIMIZATION_REPORT.md) hamda [ASSET_CLEANUP_MANIFEST.md](ASSET_CLEANUP_MANIFEST.md) da saqlangan) `CYBER_RUNNER_Graphics_Reference` / CraftPix (`Industrial Zone Tileset`) dagi `15` ta `32×32` `Neon City` plitkalarining (`IndustrialTile_02..06`, `11`, `55..57`, `74..75`, `79..80`, `Box1`, `Fence1`) GPU batching uchun birlashtirilgan atlasi bo‘lib, asl CraftPix litsenziya va attribution shartlari saqlanadi. `8.5.1` da ularning ishlatilmaydigan `9` tasi arxivlandi, faol `6` tasi (`02/55/56/57/74/75`) loyihada qoldirildi.
+
+- **9.3 Original Brend & Ilova Identifikatsiyasi (`Project Original`, Stage `9.3` — `311,690` bayt):**
+  - Barcha `6` ta brending fayli 100% loyiha uchun original geometrik vektor/raster san’at sifatida yaratildi (hech qanday uchinchi tomon rasmi yoki AI-shablon ishlatilmadi):
+    - `assets/branding/app_icon_master.svg` (`6,403 B`, vektor manba — eksport PCK dan chiqarilgan)
+    - `assets/branding/app_icon.png` (`512×512`, `91,229 B`, launcher & `config/icon`)
+    - `assets/branding/adaptive_foreground.png` (`432×432`, `34,234 B`, Android Adaptive Foreground)
+    - `assets/branding/adaptive_background.png` (`432×432`, `55,509 B`, Android Adaptive Background)
+    - `assets/branding/adaptive_monochrome.png` (`432×432`, `7,177 B`, Android 13+ Monochrome Themed Icon)
+    - `assets/branding/boot_splash.png` (`1280×720`, `117,138 B`, Godot Boot Splash `Keep` / `#080B19`)

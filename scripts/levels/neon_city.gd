@@ -4,6 +4,7 @@ class_name NeonCityLevel
 ## LEVEL 01 — NEON CITY boshqaruvchisi.
 ## 9216px uzunlikdagi 5 hududli daraja, dushmanlar, pickuplar, Checkpoint, Security Gate va CombatHUD ni boshqaradi.
 
+const GameFeel = preload("res://scripts/vfx/game_feel_manager.gd")
 const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
 const NEON_CITY_SCENE: String = "res://scenes/levels/neon_city.tscn"
 const SECRET_LAB_SCENE: String = "res://scenes/levels/secret_laboratory.tscn"
@@ -69,7 +70,7 @@ func _ready() -> void:
 		level_bounds.end.x,
 		level_bounds.end.y
 	)
-	player.respawn_at(_active_spawn_position, true)
+	player.respawn_at(_active_spawn_position, true, 48)
 	player.player_died.connect(_on_player_died)
 
 	combat_hud.bind_player(player)
@@ -95,7 +96,11 @@ func _ready() -> void:
 		SettingsManager.visual_effects_changed.connect(_apply_visual_quality)
 		_apply_visual_quality(SettingsManager.visual_effects)
 
-	combat_hud.show_banner("LEVEL 01 — NEON CITY", Color(0.0, 0.941176, 1.0, 1.0), 2.4)
+	if has_node("/root/AudioManager"):
+		AudioManager.play_music(AudioManager.MusicState.NEON_CITY)
+		AudioManager.play_ambience(&"neon_city_rain")
+
+	combat_hud.show_banner("1-DARAJA — NEON SHAHAR", Color(0.0, 0.941176, 1.0, 1.0), 2.4)
 
 
 func _process(delta: float) -> void:
@@ -121,6 +126,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
 		SceneTransition.change_scene_to_file(NEON_CITY_SCENE, 0.22)
 		get_viewport().set_input_as_handled()
+
+
+func _handle_android_back() -> void:
+	combat_hud.handle_android_back()
 
 
 func _build_neon_city_tiles() -> void:
@@ -171,6 +180,11 @@ func _build_neon_city_tiles() -> void:
 	_place_barrier(263, 17)
 
 
+func _set_city_tile(x: int, y: int, legacy_src: int) -> void:
+	@warning_ignore("integer_division")
+	tile_map.set_cell(Vector2i(x, y), 0, Vector2i(legacy_src % 4, legacy_src / 4))
+
+
 func _fill_street(x_start: int, x_end: int, top_y: int) -> void:
 	for x in range(x_start, x_end + 1):
 		var src_id: int = 1
@@ -178,11 +192,11 @@ func _fill_street(x_start: int, x_end: int, top_y: int) -> void:
 			src_id = 0
 		elif x == x_end:
 			src_id = 2
-		tile_map.set_cell(Vector2i(x, top_y), src_id, Vector2i.ZERO)
+		_set_city_tile(x, top_y, src_id)
 
 		for y in range(top_y + 1, 23):
 			var fill_src: int = 3 if (x + y) % 2 == 0 else 4
-			tile_map.set_cell(Vector2i(x, y), fill_src, Vector2i.ZERO)
+			_set_city_tile(x, y, fill_src)
 
 
 func _fill_rooftop(x_start: int, x_end: int, top_y: int, depth: int) -> void:
@@ -192,32 +206,32 @@ func _fill_rooftop(x_start: int, x_end: int, top_y: int, depth: int) -> void:
 			src_id = 5
 		elif x == x_end:
 			src_id = 7
-		tile_map.set_cell(Vector2i(x, top_y), src_id, Vector2i.ZERO)
+		_set_city_tile(x, top_y, src_id)
 
 		for y in range(top_y + 1, top_y + 1 + depth):
-			tile_map.set_cell(Vector2i(x, y), 3, Vector2i.ZERO)
+			_set_city_tile(x, y, 3)
 
 
 func _fill_bridge(x_start: int, x_end: int, y_pos: int) -> void:
 	for x in range(x_start, x_end + 1):
 		var src_id: int = 9 if x > x_start else 8
-		tile_map.set_cell(Vector2i(x, y_pos), src_id, Vector2i.ZERO)
+		_set_city_tile(x, y_pos, src_id)
 
 
 func _fill_hazard_platform(x_start: int, x_end: int, top_y: int, depth: int) -> void:
 	for x in range(x_start, x_end + 1):
 		var src_id: int = 10 if x % 2 == 0 else 11
-		tile_map.set_cell(Vector2i(x, top_y), src_id, Vector2i.ZERO)
+		_set_city_tile(x, top_y, src_id)
 		for y in range(top_y + 1, top_y + 1 + depth):
-			tile_map.set_cell(Vector2i(x, y), 12, Vector2i.ZERO)
+			_set_city_tile(x, y, 12)
 
 
 func _place_crate(x: int, y: int) -> void:
-	tile_map.set_cell(Vector2i(x, y), 13, Vector2i.ZERO)
+	_set_city_tile(x, y, 13)
 
 
 func _place_barrier(x: int, y: int) -> void:
-	tile_map.set_cell(Vector2i(x, y), 14, Vector2i.ZERO)
+	_set_city_tile(x, y, 14)
 
 
 func _populate_props() -> void:
@@ -245,6 +259,11 @@ func _populate_props() -> void:
 	_add_prop_tex(TEX_ANTENNA, Vector2(5480, 386), 2.0, false)
 
 	# 4. Industrial Zone (5792..8224 px)
+	var laser_mount := ColorRect.new()
+	laser_mount.position = Vector2(6624, 0)
+	laser_mount.size = Vector2(16, 320)
+	laser_mount.color = Color(0.14, 0.16, 0.24, 0.92)
+	props_container.add_child(laser_mount)
 	_add_prop_tex(TEX_BARREL_1, Vector2(5960, 550), 2.0, false)
 	_add_prop_tex(TEX_BOARD_1, Vector2(6040, 544), 2.0, false)
 	_add_prop_tex(TEX_BARREL_2, Vector2(6640, 486), 2.0, false)
@@ -310,7 +329,7 @@ func _spawn_flying_vehicle(tex: Texture2D, start_pos: Vector2, speed_x: float) -
 
 func _on_checkpoint_activated(new_spawn_pos: Vector2) -> void:
 	_active_spawn_position = new_spawn_pos
-	combat_hud.show_banner("CHECKPOINT ACTIVATED", Color(0.0, 0.941176, 1.0, 1.0), 1.8)
+	combat_hud.show_banner("CHEKPOINT FAOLLASHTIRILDI", Color(0.0, 0.941176, 1.0, 1.0), 1.8)
 
 
 func _on_enemy_died(_enemy: EnemyBase, score_reward: int) -> void:
@@ -324,18 +343,26 @@ func _on_fall_zone_body_entered(body: Node2D) -> void:
 		var p := body as Player
 		if p.health_component.is_dead():
 			return
-		p.take_damage(20, Vector2.UP)
+		p.take_damage(20, Vector2.UP, true)
 		if not p.health_component.is_dead():
 			p.respawn_at(_active_spawn_position, false)
 
 
 func _on_player_died() -> void:
+	if has_node("/root/AudioManager"):
+		AudioManager.on_game_over()
 	combat_hud.show_game_over()
 
 
 func _on_retry_checkpoint_pressed() -> void:
+	GameFeel.clear_transient(self)
 	combat_hud.hide_game_over()
-	player.respawn_at(_active_spawn_position, true)
+	if has_node("/root/AudioManager"):
+		AudioManager.on_checkpoint_retry(AudioManager.MusicState.NEON_CITY)
+	for enemy in enemies_container.get_children():
+		if enemy is EnemyBase:
+			(enemy as EnemyBase).reset_to_checkpoint_state()
+	player.respawn_at(_active_spawn_position, true, 24)
 
 
 func _on_security_gate_reached() -> void:
@@ -343,6 +370,8 @@ func _on_security_gate_reached() -> void:
 		return
 	_level_completed = true
 	player.set_controls_enabled(false)
+	if has_node("/root/AudioManager"):
+		AudioManager.on_level_completed()
 	LevelProgressManager.commit_level_result(1, _score, _kills)
 	LevelProgressManager.unlock_level(2)
 	combat_hud.show_level_complete(true)
@@ -385,6 +414,13 @@ func _apply_visual_quality(quality: int) -> void:
 			rain_particles.emitting = true
 			fog_band_1.visible = true
 			fog_band_2.visible = true
+	set_process(_fog_enabled)
+	if flicker_timer != null:
+		if _flicker_enabled:
+			if flicker_timer.is_stopped():
+				flicker_timer.start()
+		else:
+			flicker_timer.stop()
 
 
 func _on_flicker_timer_timeout() -> void:

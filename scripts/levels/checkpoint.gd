@@ -25,7 +25,9 @@ func _on_body_entered(body: Node2D) -> void:
 	is_activated = true
 	animated_sprite.play(&"active")
 
-	if not has_node("/root/SettingsManager") or SettingsManager.visual_effects > 0:
+	var vfx_on: bool = not has_node("/root/SettingsManager") or SettingsManager.visual_effects > 0
+	activation_particles.visible = vfx_on
+	if vfx_on:
 		activation_particles.restart()
 
 	var pop_tween: Tween = create_tween()

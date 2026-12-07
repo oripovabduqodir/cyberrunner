@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/neon_city.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_city/skyline-a.png" id="2_sky_a"]
@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/attack_drone.tscn" id="14_drone"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/security_turret.tscn" id="15_turret"]
 [ext_resource type="PackedScene" path="res://scenes/levels/pickup.tscn" id="16_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/electric_trap.tscn" id="17_electric"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/laser_trap.tscn" id="18_laser"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(40, 720)
@@ -221,6 +223,15 @@ pickup_type = 0
 
 [node name="SecurityGate" parent="." instance=ExtResource("11_gate")]
 position = Vector2(8896, 576)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="ElectricTrap1" parent="Hazards" instance=ExtResource("17_electric")]
+position = Vector2(6008, 576)
+
+[node name="LaserTrap1" parent="Hazards" instance=ExtResource("18_laser")]
+position = Vector2(6632, 320)
+start_delay = 0.8
 
 [node name="FallZone" type="Area2D" parent="."]
 position = Vector2(4608, 820)

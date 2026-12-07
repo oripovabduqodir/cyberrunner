@@ -1,0 +1,276 @@
+﻿res://assets/audio/music/boss/eternity_desolation_loop.ogg	AUDIO	AudioRegistry:music:boss_phase_01+music:boss_phase_02+music:boss_phase_03+music:final_battle+music:secret_laboratory
+res://assets/audio/music/levels/electric_pulse_full.ogg	AUDIO	AudioRegistry:music:neon_city
+res://assets/audio/music/menu/electric_pulse_short.ogg	AUDIO	AudioRegistry:music:main_menu
+res://assets/audio/sfx/boss/omega_x/attacks/boss_drone_summon.wav	AUDIO	AudioRegistry:boss_drone_summon
+res://assets/audio/sfx/boss/omega_x/attacks/boss_laser_charge.wav	AUDIO	AudioRegistry:boss_laser_charge
+res://assets/audio/sfx/boss/omega_x/attacks/boss_laser_end.wav	AUDIO	AudioRegistry:boss_laser_end
+res://assets/audio/sfx/boss/omega_x/attacks/boss_laser_fire.wav	AUDIO	AudioRegistry:boss_laser_fire
+res://assets/audio/sfx/boss/omega_x/attacks/boss_laser_loop.wav	AUDIO	AudioRegistry:boss_laser_loop
+res://assets/audio/sfx/boss/omega_x/attacks/boss_melee_hit.wav	AUDIO	AudioRegistry:boss_melee_hit
+res://assets/audio/sfx/boss/omega_x/attacks/boss_melee_swing.wav	AUDIO	AudioRegistry:boss_melee_swing
+res://assets/audio/sfx/boss/omega_x/attacks/boss_overload_attack.wav	AUDIO	AudioRegistry:boss_overload_attack
+res://assets/audio/sfx/boss/omega_x/attacks/boss_overload_charge.wav	AUDIO	AudioRegistry:boss_overload_charge
+res://assets/audio/sfx/boss/omega_x/attacks/boss_plasma_charge.wav	AUDIO	AudioRegistry:boss_plasma_charge
+res://assets/audio/sfx/boss/omega_x/attacks/boss_plasma_fire.wav	AUDIO	AudioRegistry:boss_plasma_fire
+res://assets/audio/sfx/boss/omega_x/attacks/boss_plasma_impact.wav	AUDIO	AudioRegistry:boss_plasma_impact
+res://assets/audio/sfx/boss/omega_x/attacks/boss_slam_impact.wav	AUDIO	AudioRegistry:boss_slam_impact
+res://assets/audio/sfx/boss/omega_x/attacks/boss_slam_windup.wav	AUDIO	AudioRegistry:boss_slam_windup
+res://assets/audio/sfx/boss/omega_x/combat/boss_death.wav	AUDIO	AudioRegistry:boss_death
+res://assets/audio/sfx/boss/omega_x/combat/boss_explosion.wav	AUDIO	AudioRegistry:boss_explosion
+res://assets/audio/sfx/boss/omega_x/combat/boss_hurt.wav	AUDIO	AudioRegistry:boss_hurt
+res://assets/audio/sfx/boss/omega_x/movement/boss_footstep_01.wav	AUDIO	AudioRegistry:boss_footstep
+res://assets/audio/sfx/boss/omega_x/movement/boss_footstep_02.wav	AUDIO	AudioRegistry:boss_footstep
+res://assets/audio/sfx/boss/omega_x/movement/boss_footstep_03.wav	AUDIO	AudioRegistry:boss_footstep
+res://assets/audio/sfx/boss/omega_x/phases/boss_activate.wav	AUDIO	AudioRegistry:boss_activate
+res://assets/audio/sfx/boss/omega_x/phases/boss_phase_01.wav	AUDIO	AudioRegistry:boss_phase_01
+res://assets/audio/sfx/boss/omega_x/phases/boss_phase_02.wav	AUDIO	AudioRegistry:boss_phase_02
+res://assets/audio/sfx/boss/omega_x/phases/boss_phase_03.wav	AUDIO	AudioRegistry:boss_phase_03
+res://assets/audio/sfx/enemies/drone/drone_alert.wav	AUDIO	AudioRegistry:drone_alert
+res://assets/audio/sfx/enemies/drone/drone_attack.wav	AUDIO	AudioRegistry:drone_attack
+res://assets/audio/sfx/enemies/drone/drone_death.wav	AUDIO	AudioRegistry:drone_death
+res://assets/audio/sfx/enemies/drone/drone_engine_loop.wav	AUDIO	AudioRegistry:drone_engine
+res://assets/audio/sfx/enemies/drone/drone_hurt.wav	AUDIO	AudioRegistry:drone_hurt
+res://assets/audio/sfx/enemies/elite/elite_alert.wav	AUDIO	AudioRegistry:elite_alert
+res://assets/audio/sfx/enemies/elite/elite_attack.wav	AUDIO	AudioRegistry:elite_attack
+res://assets/audio/sfx/enemies/elite/elite_death.wav	AUDIO	AudioRegistry:elite_death
+res://assets/audio/sfx/enemies/elite/elite_footstep_01.wav	AUDIO	AudioRegistry:elite_footstep
+res://assets/audio/sfx/enemies/elite/elite_footstep_02.wav	AUDIO	AudioRegistry:elite_footstep
+res://assets/audio/sfx/enemies/elite/elite_footstep_03.wav	AUDIO	AudioRegistry:elite_footstep
+res://assets/audio/sfx/enemies/elite/elite_hurt_01.wav	AUDIO	AudioRegistry:elite_hurt
+res://assets/audio/sfx/enemies/elite/elite_hurt_02.wav	AUDIO	AudioRegistry:elite_hurt
+res://assets/audio/sfx/enemies/patrol/patrol_alert.wav	AUDIO	AudioRegistry:patrol_alert
+res://assets/audio/sfx/enemies/patrol/patrol_attack.wav	AUDIO	AudioRegistry:patrol_attack
+res://assets/audio/sfx/enemies/patrol/patrol_death.wav	AUDIO	AudioRegistry:patrol_death
+res://assets/audio/sfx/enemies/patrol/patrol_footstep_01.wav	AUDIO	AudioRegistry:patrol_footstep
+res://assets/audio/sfx/enemies/patrol/patrol_footstep_02.wav	AUDIO	AudioRegistry:patrol_footstep
+res://assets/audio/sfx/enemies/patrol/patrol_footstep_03.wav	AUDIO	AudioRegistry:patrol_footstep
+res://assets/audio/sfx/enemies/patrol/patrol_hurt_01.wav	AUDIO	AudioRegistry:patrol_hurt
+res://assets/audio/sfx/enemies/patrol/patrol_hurt_02.wav	AUDIO	AudioRegistry:patrol_hurt
+res://assets/audio/sfx/enemies/shared/enemy_projectile_impact.wav	AUDIO	AudioRegistry:enemy_projectile_impact
+res://assets/audio/sfx/enemies/turret/turret_alert.wav	AUDIO	AudioRegistry:turret_alert
+res://assets/audio/sfx/enemies/turret/turret_death.wav	AUDIO	AudioRegistry:turret_death
+res://assets/audio/sfx/enemies/turret/turret_fire.wav	AUDIO	AudioRegistry:turret_fire
+res://assets/audio/sfx/enemies/turret/turret_hurt.wav	AUDIO	AudioRegistry:turret_hurt
+res://assets/audio/sfx/enemies/turret/turret_rotate.wav	AUDIO	AudioRegistry:turret_rotate
+res://assets/audio/sfx/player/combat/player_death.wav	AUDIO	AudioRegistry:player_death
+res://assets/audio/sfx/player/combat/player_hurt_01.wav	AUDIO	AudioRegistry:player_hurt
+res://assets/audio/sfx/player/combat/player_hurt_02.wav	AUDIO	AudioRegistry:player_hurt
+res://assets/audio/sfx/player/footsteps/player_footstep_01.wav	AUDIO	AudioRegistry:player_footstep
+res://assets/audio/sfx/player/footsteps/player_footstep_02.wav	AUDIO	AudioRegistry:player_footstep
+res://assets/audio/sfx/player/footsteps/player_footstep_03.wav	AUDIO	AudioRegistry:player_footstep
+res://assets/audio/sfx/player/footsteps/player_footstep_04.wav	AUDIO	AudioRegistry:player_footstep
+res://assets/audio/sfx/player/movement/player_dash.wav	AUDIO	AudioRegistry:player_dash
+res://assets/audio/sfx/player/movement/player_double_jump.wav	AUDIO	AudioRegistry:player_double_jump
+res://assets/audio/sfx/player/movement/player_jump.wav	AUDIO	AudioRegistry:player_jump
+res://assets/audio/sfx/player/movement/player_land_01.wav	AUDIO	AudioRegistry:player_land
+res://assets/audio/sfx/player/movement/player_land_02.wav	AUDIO	AudioRegistry:player_land
+res://assets/audio/sfx/player/movement/player_land_03.wav	AUDIO	AudioRegistry:player_land
+res://assets/audio/sfx/weapons/cyber_blade/blade_energy.wav	AUDIO	AudioRegistry:blade_energy
+res://assets/audio/sfx/weapons/cyber_blade/blade_equip.wav	AUDIO	AudioRegistry:blade_equip
+res://assets/audio/sfx/weapons/cyber_blade/blade_hit_01.wav	AUDIO	AudioRegistry:blade_hit
+res://assets/audio/sfx/weapons/cyber_blade/blade_hit_02.wav	AUDIO	AudioRegistry:blade_hit
+res://assets/audio/sfx/weapons/cyber_blade/blade_swing_01.wav	AUDIO	AudioRegistry:blade_swing
+res://assets/audio/sfx/weapons/cyber_blade/blade_swing_02.wav	AUDIO	AudioRegistry:blade_swing
+res://assets/audio/sfx/weapons/cyber_blade/blade_swing_03.wav	AUDIO	AudioRegistry:blade_swing
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_empty.wav	AUDIO	AudioRegistry:plasma_empty
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_equip.wav	AUDIO	AudioRegistry:weapon_equip
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_fire_01.wav	AUDIO	AudioRegistry:plasma_fire
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_fire_02.wav	AUDIO	AudioRegistry:plasma_fire
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_reload.wav	AUDIO	AudioRegistry:plasma_reload
+res://assets/audio/sfx/weapons/plasma_pistol/plasma_reload_complete.wav	AUDIO	AudioRegistry:plasma_reload_complete
+res://assets/audio/sfx/weapons/shared/plasma_impact.wav	AUDIO	AudioRegistry:plasma_impact
+res://assets/backgrounds/neon_city/buildings-bg.png	TEXTURE	res://scenes/levels/neon_city.tscn; res://scenes/ui/cyber_background.tscn
+res://assets/backgrounds/neon_city/industrial_silhouette.png	TEXTURE	res://scenes/levels/neon_city.tscn
+res://assets/backgrounds/neon_city/near-buildings-bg.png	TEXTURE	res://scenes/ui/level_select.tscn; res://scenes/levels/neon_city.tscn; res://scenes/ui/cyber_background.tscn
+res://assets/backgrounds/neon_city/skyline-a.png	TEXTURE	res://scenes/ui/level_select.tscn; res://scenes/levels/neon_city.tscn; res://scenes/levels/final_battle.tscn
+res://assets/backgrounds/neon_city/skyline-b.png	TEXTURE	res://scenes/levels/neon_city.tscn
+res://assets/backgrounds/neon_city_fg.png	TEXTURE	res://scenes/levels/neon_city.tscn
+res://assets/backgrounds/secret_lab/lab_night_1.png	TEXTURE	res://scenes/levels/secret_laboratory.tscn
+res://assets/backgrounds/secret_lab/lab_night_2.png	TEXTURE	res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://assets/backgrounds/secret_lab/lab_night_3.png	TEXTURE	res://scenes/ui/level_select.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://assets/backgrounds/secret_lab/lab_night_4.png	TEXTURE	res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://assets/backgrounds/secret_lab/lab_night_5.png	TEXTURE	res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://assets/characters/cyborg/Cyborg_attack1.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_death.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_doublejump.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_hurt.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_idle.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_jump.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_punch.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_run.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/characters/cyborg/Cyborg_run_attack.png	TEXTURE	res://resources/player_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_1.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_10.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_11.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_12.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_13.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_14.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_2.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_3.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_4.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_5.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_6.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_7.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_8.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/attack_1/1_atk_9.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_1.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_10.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_11.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_12.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_13.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_14.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_15.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_16.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_2.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_3.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_4.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_5.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_6.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_7.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_8.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/death/death_9.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_1.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_2.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_3.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_4.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_5.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/idle/idle_6.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_1.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_2.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_3.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_4.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_5.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_6.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/take_hit/take_hit_7.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_1.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_10.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_2.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_3.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_4.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_5.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_6.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_7.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_8.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/boss/omega_x/walk/walk_9.png	TEXTURE	res://resources/omega_x_sprite_frames.tres
+res://assets/enemies/drone_3/drone_death.png	TEXTURE	res://scenes/enemies/attack_drone.tscn
+res://assets/enemies/drone_3/drone_fire.png	TEXTURE	res://scenes/enemies/attack_drone.tscn
+res://assets/enemies/drone_3/drone_idle.png	TEXTURE	res://scenes/enemies/attack_drone.tscn
+res://assets/enemies/elite_robot_pack/Attack1.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/elite_robot_pack/Death.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/elite_robot_pack/Hurt.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/elite_robot_pack/Idle.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/elite_robot_pack/Special.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/elite_robot_pack/Walk.png	TEXTURE	res://scenes/enemies/elite_robot.tscn
+res://assets/enemies/patrol_robot_pack/Attack1.png	TEXTURE	res://scenes/enemies/patrol_robot.tscn
+res://assets/enemies/patrol_robot_pack/Death.png	TEXTURE	res://scenes/enemies/patrol_robot.tscn
+res://assets/enemies/patrol_robot_pack/Hurt.png	TEXTURE	res://scenes/enemies/patrol_robot.tscn
+res://assets/enemies/patrol_robot_pack/Idle.png	TEXTURE	res://scenes/enemies/patrol_robot.tscn
+res://assets/enemies/patrol_robot_pack/Walk.png	TEXTURE	res://scenes/enemies/patrol_robot.tscn
+res://assets/enemies/turret/turret-1.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/enemies/turret/turret-2.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/enemies/turret/turret-3.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/enemies/turret/turret-4.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/enemies/turret/turret-5.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/enemies/turret/turret-6.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/props/neon_city/antenna.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-arrow.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-big-1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-coke-1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-neon-1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-open.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/banner-small.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/Barrel1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/Barrel2.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/Board1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/control-box-1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/control-box-2.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/control-box-3.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/Flag.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/hotel-sign.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/monitor-face-1.png	TEXTURE	res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/v-police.png	TEXTURE	res://scenes/ui/cyber_background.tscn; res://scripts/levels/neon_city.gd
+res://assets/props/neon_city/v-red.png	TEXTURE	res://scenes/ui/cyber_background.tscn; res://scripts/levels/neon_city.gd
+res://assets/props/secret_lab/bio_tank.png	TEXTURE	res://scripts/levels/secret_laboratory.gd
+res://assets/props/secret_lab/cable_bridge.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/console_1.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/emitter_panel.png	TEXTURE	res://scenes/hazards/laser_trap.tscn
+res://assets/props/secret_lab/entry_door_sheet.png	TEXTURE	res://scenes/levels/final_battle.tscn; res://scenes/hazards/security_door.tscn; res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/keycard_sheet.png	TEXTURE	res://scenes/hazards/keycard_pickup.tscn
+res://assets/props/secret_lab/moving_platform_sheet.png	TEXTURE	res://scenes/hazards/moving_platform.tscn
+res://assets/props/secret_lab/reactor_unit.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/screen_1_sheet.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/screen_2_sheet.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/props/secret_lab/tube_1.png	TEXTURE	res://scripts/levels/secret_laboratory.gd
+res://assets/props/secret_lab/tube_3.png	TEXTURE	res://scripts/levels/secret_laboratory.gd
+res://assets/props/secret_lab/tube_4.png	TEXTURE	res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://assets/tilesets/checkpoint_sheet.png	TEXTURE	res://scenes/levels/checkpoint.tscn
+res://assets/tilesets/hazards_sheet.png	TEXTURE	res://scenes/hazards/electric_trap.tscn
+res://assets/tilesets/neon_city/IndustrialTile_02.png	TEXTURE	res://scenes/ui/main_menu.tscn
+res://assets/tilesets/neon_city/IndustrialTile_55.png	TEXTURE	res://scenes/ui/main_menu.tscn
+res://assets/tilesets/neon_city/IndustrialTile_56.png	TEXTURE	res://scenes/ui/main_menu.tscn
+res://assets/tilesets/neon_city/IndustrialTile_57.png	TEXTURE	res://scenes/ui/main_menu.tscn
+res://assets/tilesets/neon_city/IndustrialTile_74.png	TEXTURE	res://resources/tower_tileset.tres
+res://assets/tilesets/neon_city/IndustrialTile_75.png	TEXTURE	res://resources/tower_tileset.tres
+res://assets/tilesets/neon_city_atlas.png	TEXTURE	res://resources/neon_city_tileset.tres
+res://assets/tilesets/pickups_sheet.png	TEXTURE	res://scenes/levels/pickup.tscn
+res://assets/tilesets/secret_lab/power_station_tileset.png	TEXTURE	res://resources/lab_tileset.tres; res://resources/tower_tileset.tres
+res://assets/tilesets/security_gate.png	TEXTURE	res://scenes/levels/security_gate.tscn
+res://assets/weapons/cyber_blade_slash.png	TEXTURE	res://scenes/weapons/cyber_blade.tscn
+res://assets/weapons/fx/enemy-explosion-1.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-explosion-2.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-explosion-3.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-explosion-4.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-explosion-5.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-explosion-6.png	TEXTURE	res://scenes/enemies/security_turret.tscn
+res://assets/weapons/fx/enemy-shot-1.png	TEXTURE	res://scripts/weapons/projectile.gd
+res://assets/weapons/fx/shot-hit-1.png	TEXTURE	res://scenes/weapons/projectile.tscn
+res://assets/weapons/plasma_bullet.png	TEXTURE	res://scenes/weapons/projectile.tscn; res://scripts/weapons/projectile.gd
+res://assets/weapons/plasma_muzzle_fx.png	TEXTURE	res://scenes/weapons/plasma_pistol.tscn
+res://assets/weapons/plasma_pistol_gun.png	TEXTURE	res://scenes/ui/combat_hud.tscn; res://scenes/weapons/plasma_pistol.tscn
+res://scenes/enemies/attack_drone.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn; res://scripts/levels/final_battle.gd
+res://scenes/enemies/boss/omega_x.tscn	SCENE	res://scenes/levels/final_battle.tscn
+res://scenes/enemies/elite_robot.tscn	SCENE	res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/enemies/patrol_robot.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/enemies/security_turret.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/hazards/electric_trap.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn
+res://scenes/hazards/keycard_pickup.tscn	SCENE	res://scenes/levels/secret_laboratory.tscn
+res://scenes/hazards/laser_trap.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/hazards/moving_platform.tscn	SCENE	res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/hazards/security_door.tscn	SCENE	res://scenes/levels/secret_laboratory.tscn
+res://scenes/hazards/toxic_liquid.tscn	SCENE	res://scenes/levels/secret_laboratory.tscn
+res://scenes/levels/checkpoint.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/levels/final_battle.tscn	SCENE	res://scripts/ui/level_select.gd; res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd
+res://scenes/levels/neon_city.tscn	SCENE	res://scripts/ui/main_menu.gd; res://scripts/ui/level_select.gd; res://scripts/levels/neon_city.gd; res://scripts/levels/final_battle.gd
+res://scenes/levels/pickup.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn; res://scripts/levels/final_battle.gd
+res://scenes/levels/secret_laboratory.tscn	SCENE	res://scripts/ui/level_select.gd; res://scripts/levels/neon_city.gd; res://scripts/levels/secret_laboratory.gd
+res://scenes/levels/security_gate.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn
+res://scenes/player/player.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn; res://scenes/levels/test_level.tscn
+res://scenes/ui/combat_hud.tscn	SCENE	res://scenes/levels/neon_city.tscn; res://scenes/levels/secret_laboratory.tscn; res://scenes/levels/final_battle.tscn
+res://scenes/ui/credits_menu.tscn	SCENE	res://scripts/ui/main_menu.gd
+res://scenes/ui/crosshair.tscn	SCENE	res://scenes/ui/combat_hud.tscn
+res://scenes/ui/cyber_background.tscn	SCENE	res://scenes/ui/main_menu.tscn; res://scenes/ui/settings_menu.tscn; res://scenes/ui/level_select.tscn; res://scenes/ui/credits_menu.tscn
+res://scenes/ui/cyber_button.tscn	SCENE	res://scenes/ui/main_menu.tscn; res://scenes/ui/settings_menu.tscn; res://scenes/ui/level_select.tscn; res://scenes/ui/credits_menu.tscn; res://scenes/ui/combat_hud.tscn; res://scenes/ui/pause_menu.tscn
+res://scenes/ui/level_select.tscn	SCENE	res://scripts/ui/main_menu.gd
+res://scenes/ui/main_menu.tscn	SCENE	res://scripts/ui/settings_menu.gd; res://scripts/ui/level_select.gd; res://scripts/ui/credits_menu.gd; res://scripts/levels/neon_city.gd; res://scripts/levels/secret_laboratory.gd; res://scripts/levels/final_battle.gd; res://scripts/levels/test_level.gd; res://project.godot
+res://scenes/ui/mobile/mobile_action_button.tscn	SCENE	res://scenes/ui/mobile/mobile_controls.tscn
+res://scenes/ui/mobile/mobile_controls.tscn	SCENE	res://scenes/ui/combat_hud.tscn
+res://scenes/ui/mobile/virtual_joystick.tscn	SCENE	res://scenes/ui/mobile/mobile_controls.tscn
+res://scenes/ui/pause_menu.tscn	SCENE	res://scenes/ui/combat_hud.tscn
+res://scenes/ui/scene_transition.tscn	SCENE	res://project.godot
+res://scenes/ui/settings_menu.tscn	SCENE	res://scripts/ui/main_menu.gd; res://scripts/ui/pause_menu.gd
+res://scenes/weapons/cyber_blade.tscn	SCENE	res://scenes/player/player.tscn
+res://scenes/weapons/plasma_pistol.tscn	SCENE	res://scenes/player/player.tscn
+res://scenes/weapons/projectile.tscn	SCENE	res://scripts/enemies/boss/omega_x.gd; res://scripts/weapons/plasma_pistol.gd; res://scripts/enemies/enemy_base.gd
+res://screenshots/android/01_redmi_note11_boot_splash_v100.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/android/02_redmi_note11_main_menu_v100.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/00_branding_showcase.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/01_launcher_icon_512.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/02_boot_splash_1280x720.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/03_main_menu_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/04_level_select_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/05_settings_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/06_neon_city_mobile_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/07_secret_laboratory_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/08_final_battle_corridor_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/09_omega_x_boss_uz.png	TEXTURE	GDScript preload/spriteframes
+res://screenshots/desktop/10_victory_galaba_uz.png	TEXTURE	GDScript preload/spriteframes

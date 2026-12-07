@@ -1,3 +1,71 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+.mono/
+data_*/
+mono_crash.*.json
+
+# Build artifacts & Mobile packages
+build/
+builds/
+dist/
+export_templates/
+*.apk
+*.aab
+*.ipa
+*.exe
+*.pck
+*.dmg
+*.zip
+*.tar.gz
+
+# Signing secrets & Credentials (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pem
+*.dpapi
+export_credentials.cfg
+.env
+.env.*
+
+# Logs, caches & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Translation / editor caches
+.import/
+
+# External local backups / reference archives if accidentally copied inside
+*_Backups/
+CYBER_RUNNER_Graphics_Reference/
+CYBER_RUNNER_Audio_Reference/
+CYBER_RUNNER_REPLACED_AUDIO_*/
+CYBER_RUNNER_PRE_CLEANUP_*/
+
+# CraftPix Free License raw PNGs & derivatives (restricted from public source repo; allowed inside compiled APK)
+assets/characters/cyborg/*.png
+assets/weapons/plasma_pistol_gun.png
+assets/weapons/plasma_muzzle_fx.png
+assets/weapons/plasma_bullet.png
+assets/tilesets/neon_city/*.png
+assets/tilesets/neon_city_atlas.png
+assets/backgrounds/neon_city/industrial_silhouette.png
+assets/props/neon_city/Barrel1.png
+assets/props/neon_city/Barrel2.png
+assets/props/neon_city/Board1.png
+assets/props/neon_city/Flag.png
+assets/props/secret_lab/*.png
+assets/backgrounds/secret_lab/*.png
+assets/tilesets/secret_lab/power_station_tileset.png
+assets/enemies/drone_3/*.png
+assets/enemies/patrol_robot_pack/*.png
+assets/enemies/elite_robot_pack/*.png

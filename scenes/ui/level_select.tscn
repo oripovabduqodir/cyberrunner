@@ -77,14 +77,14 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 theme_override_font_sizes/font_size = 38
-text = "SELECT SECTOR"
+text = "DARAJANI TANLASH"
 horizontal_alignment = 1
 
 [node name="SubTitle" type="Label" parent="SafeArea/VBox/Header"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.498039, 0.95)
 theme_override_font_sizes/font_size = 16
-text = "CHOOSE MISSION TARGET — 2077"
+text = "MISSIYA HUDUDINI TANLANG — 2077"
 horizontal_alignment = 1
 
 [node name="CardsRow" type="HBoxContainer" parent="SafeArea/VBox"]
@@ -94,7 +94,7 @@ theme_override_constants/separation = 22
 alignment = 1
 
 [node name="Card1" type="PanelContainer" parent="SafeArea/VBox/CardsRow"]
-custom_minimum_size = Vector2(340, 380)
+custom_minimum_size = Vector2(260, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -148,7 +148,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 theme_override_font_sizes/font_size = 24
-text = "SECTOR // 01"
+text = "SEKTOR // 01"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -156,7 +156,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.99, 1, 1)
 theme_override_font_sizes/font_size = 20
-text = "LEVEL 01 — NEON CITY"
+text = "1-DARAJA — NEON SHAHAR"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -172,10 +172,10 @@ autowrap_mode = 2
 [node name="PlayLevel1Button" parent="SafeArea/VBox/CardsRow/Card1/Margin/VBox" instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
-text = "DEPLOY"
+text = "BOSHLASH"
 
 [node name="Card2" type="PanelContainer" parent="SafeArea/VBox/CardsRow"]
-custom_minimum_size = Vector2(340, 380)
+custom_minimum_size = Vector2(260, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_locked")
@@ -230,7 +230,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.68, 0.52, 0.92, 0.75)
 theme_override_font_sizes/font_size = 24
-text = "SECTOR // 02"
+text = "SEKTOR // 02"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -238,7 +238,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.65, 0.78, 0.85)
 theme_override_font_sizes/font_size = 20
-text = "LEVEL 02 — SECRET LABORATORY"
+text = "2-DARAJA — MAXFIY LABORATORIYA"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -255,10 +255,10 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 disabled = true
-text = "LOCKED"
+text = "QULFLANGAN"
 
 [node name="Card3" type="PanelContainer" parent="SafeArea/VBox/CardsRow"]
-custom_minimum_size = Vector2(340, 380)
+custom_minimum_size = Vector2(260, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_final_locked")
@@ -313,7 +313,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.95, 0.42, 0.68, 0.75)
 theme_override_font_sizes/font_size = 24
-text = "SECTOR // 03"
+text = "SEKTOR // 03"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -321,7 +321,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.65, 0.78, 0.85)
 theme_override_font_sizes/font_size = 20
-text = "LEVEL 03 — FINAL BATTLE"
+text = "3-DARAJA — SO‘NGGI JANG"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -338,7 +338,7 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 disabled = true
-text = "LOCKED"
+text = "QULFLANGAN"
 
 [node name="FooterRow" type="HBoxContainer" parent="SafeArea/VBox"]
 layout_mode = 2
@@ -347,4 +347,4 @@ alignment = 1
 [node name="BackButton" parent="SafeArea/VBox/FooterRow" instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2
-text = "BACK"
+text = "ORQAGA"

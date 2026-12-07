@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://scripts/ui/mobile/virtual_joystick.gd" id="1_script"]
 
 [node name="VirtualJoystick" type="Control"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(188, 188)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 150.0
-offset_bottom = 150.0
+offset_right = 188.0
+offset_bottom = 188.0
 script = ExtResource("1_script")

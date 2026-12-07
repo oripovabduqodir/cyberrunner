@@ -46,6 +46,8 @@ shape = SubResource("RectangleShape2D_gate")
 
 [node name="PortalParticles" type="CPUParticles2D" parent="."]
 position = Vector2(0, -84)
+emitting = false
+visible = false
 amount = 22
 lifetime = 1.1
 emission_shape = 3
@@ -58,3 +60,7 @@ initial_velocity_max = 45.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
 color = Color(0, 0.941176, 1, 0.7)
+
+[node name="ScreenNotifier" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -84)
+rect = Rect2(-100, -110, 200, 220)

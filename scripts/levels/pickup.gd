@@ -22,6 +22,8 @@ enum PickupType {
 var _base_y: float = 0.0
 var _time: float = 0.0
 var _is_collected: bool = false
+var _on_screen: bool = false
+var _screen_notifier: VisibleOnScreenNotifier2D = null
 
 
 func _ready() -> void:
@@ -29,9 +31,36 @@ func _ready() -> void:
 	_apply_visual_type()
 	body_entered.connect(_on_body_entered)
 
+	_screen_notifier = VisibleOnScreenNotifier2D.new()
+	_screen_notifier.rect = Rect2(-36.0, -36.0, 72.0, 72.0)
+	_screen_notifier.screen_entered.connect(_on_screen_entered)
+	_screen_notifier.screen_exited.connect(_on_screen_exited)
+	add_child(_screen_notifier)
+	set_process(false)
+	call_deferred(&"_sync_screen_visibility")
+
+
+func _sync_screen_visibility() -> void:
+	if _is_collected or not is_instance_valid(_screen_notifier):
+		return
+	_on_screen = _screen_notifier.is_on_screen()
+	set_process(_on_screen)
+
+
+func _on_screen_entered() -> void:
+	_on_screen = true
+	if not _is_collected:
+		set_process(true)
+
+
+func _on_screen_exited() -> void:
+	_on_screen = false
+	set_process(false)
+
 
 func _process(delta: float) -> void:
-	if _is_collected:
+	if _is_collected or not _on_screen:
+		set_process(false)
 		return
 	_time += delta * 3.0
 	sprite.position.y = _base_y + sin(_time) * 4.0
@@ -67,6 +96,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	_is_collected = true
+	set_process(false)
 	collision_shape.set_deferred("disabled", true)
 	collected.emit(self)
 

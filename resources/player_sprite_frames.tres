@@ -1,38 +1,14 @@
-[gd_resource type="SpriteFrames" load_steps=53 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b0h0n27m5ti5"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_idle.png" id="1_idle"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_run.png" id="2_run"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_jump.png" id="3_jump"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_doublejump.png" id="4_djump"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_run_attack.png" id="5_shoot"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_attack1.png" id="6_melee"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_punch.png" id="7_reload"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_hurt.png" id="8_hurt"]
-[ext_resource type="Texture2D" path="res://assets/characters/cyborg/Cyborg_death.png" id="9_death"]
-
-[sub_resource type="AtlasTexture" id="Atlas_idle_0"]
-atlas = ExtResource("1_idle")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_idle_1"]
-atlas = ExtResource("1_idle")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_idle_2"]
-atlas = ExtResource("1_idle")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_idle_3"]
-atlas = ExtResource("1_idle")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_run_0"]
-atlas = ExtResource("2_run")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_run_1"]
-atlas = ExtResource("2_run")
-region = Rect2(48, 0, 48, 48)
+[ext_resource type="Texture2D" uid="uid://cpa6ruetcyn30" path="res://assets/characters/cyborg/Cyborg_idle.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://b4v13e3kwkh6u" path="res://assets/characters/cyborg/Cyborg_run.png" id="2_run"]
+[ext_resource type="Texture2D" uid="uid://cetieyrovekvt" path="res://assets/characters/cyborg/Cyborg_jump.png" id="3_jump"]
+[ext_resource type="Texture2D" uid="uid://dyb83s0l3hbbe" path="res://assets/characters/cyborg/Cyborg_doublejump.png" id="4_djump"]
+[ext_resource type="Texture2D" uid="uid://b8gdbm4t8gqpq" path="res://assets/characters/cyborg/Cyborg_run_attack.png" id="5_shoot"]
+[ext_resource type="Texture2D" uid="uid://bv0h7wjy1i1fv" path="res://assets/characters/cyborg/Cyborg_attack1.png" id="6_melee"]
+[ext_resource type="Texture2D" uid="uid://ctiuaprxrc7kw" path="res://assets/characters/cyborg/Cyborg_punch.png" id="7_reload"]
+[ext_resource type="Texture2D" uid="uid://dat28rmey56en" path="res://assets/characters/cyborg/Cyborg_hurt.png" id="8_hurt"]
+[ext_resource type="Texture2D" uid="uid://bd5u5ktl4kgd1" path="res://assets/characters/cyborg/Cyborg_death.png" id="9_death"]
 
 [sub_resource type="AtlasTexture" id="Atlas_run_2"]
 atlas = ExtResource("2_run")
@@ -46,25 +22,29 @@ region = Rect2(144, 0, 48, 48)
 atlas = ExtResource("2_run")
 region = Rect2(192, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_run_5"]
-atlas = ExtResource("2_run")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_jump_0"]
-atlas = ExtResource("3_jump")
+[sub_resource type="AtlasTexture" id="Atlas_death_0"]
+atlas = ExtResource("9_death")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_jump_1"]
-atlas = ExtResource("3_jump")
+[sub_resource type="AtlasTexture" id="Atlas_death_1"]
+atlas = ExtResource("9_death")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_jump_2"]
-atlas = ExtResource("3_jump")
+[sub_resource type="AtlasTexture" id="Atlas_death_2"]
+atlas = ExtResource("9_death")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_jump_3"]
-atlas = ExtResource("3_jump")
+[sub_resource type="AtlasTexture" id="Atlas_death_3"]
+atlas = ExtResource("9_death")
 region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_death_4"]
+atlas = ExtResource("9_death")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_death_5"]
+atlas = ExtResource("9_death")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="Atlas_djump_0"]
 atlas = ExtResource("4_djump")
@@ -90,13 +70,45 @@ region = Rect2(192, 0, 48, 48)
 atlas = ExtResource("4_djump")
 region = Rect2(240, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_shoot_0"]
-atlas = ExtResource("5_shoot")
+[sub_resource type="AtlasTexture" id="Atlas_jump_2"]
+atlas = ExtResource("3_jump")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_shoot_1"]
-atlas = ExtResource("5_shoot")
+[sub_resource type="AtlasTexture" id="Atlas_jump_3"]
+atlas = ExtResource("3_jump")
 region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_0"]
+atlas = ExtResource("8_hurt")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_1"]
+atlas = ExtResource("8_hurt")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1"]
+atlas = ExtResource("1_idle")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_2"]
+atlas = ExtResource("1_idle")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_3"]
+atlas = ExtResource("1_idle")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_0"]
+atlas = ExtResource("3_jump")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_1"]
+atlas = ExtResource("3_jump")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="Atlas_melee_0"]
 atlas = ExtResource("6_melee")
@@ -134,37 +146,25 @@ region = Rect2(48, 0, 48, 48)
 atlas = ExtResource("7_reload")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_hurt_0"]
-atlas = ExtResource("8_hurt")
+[sub_resource type="AtlasTexture" id="Atlas_run_0"]
+atlas = ExtResource("2_run")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_hurt_1"]
-atlas = ExtResource("8_hurt")
+[sub_resource type="AtlasTexture" id="Atlas_run_1"]
+atlas = ExtResource("2_run")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_death_0"]
-atlas = ExtResource("9_death")
-region = Rect2(0, 0, 48, 48)
+[sub_resource type="AtlasTexture" id="Atlas_run_5"]
+atlas = ExtResource("2_run")
+region = Rect2(240, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_death_1"]
-atlas = ExtResource("9_death")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_death_2"]
-atlas = ExtResource("9_death")
+[sub_resource type="AtlasTexture" id="Atlas_shoot_0"]
+atlas = ExtResource("5_shoot")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_death_3"]
-atlas = ExtResource("9_death")
+[sub_resource type="AtlasTexture" id="Atlas_shoot_1"]
+atlas = ExtResource("5_shoot")
 region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_death_4"]
-atlas = ExtResource("9_death")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="Atlas_death_5"]
-atlas = ExtResource("9_death")
-region = Rect2(240, 0, 48, 48)
 
 [resource]
 animations = [{
@@ -178,7 +178,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_run_4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"dash",
 "speed": 20.0
 }, {
@@ -201,7 +201,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_death_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 10.0
 }, {
@@ -224,7 +224,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_djump_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"double_jump",
 "speed": 16.0
 }, {
@@ -235,7 +235,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_jump_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall",
 "speed": 8.0
 }, {
@@ -246,7 +246,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_hurt_1")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hurt",
 "speed": 10.0
 }, {
@@ -263,7 +263,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_idle_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }, {
@@ -280,7 +280,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_jump_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 10.0
 }, {
@@ -303,7 +303,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_melee_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"melee",
 "speed": 22.0
 }, {
@@ -317,7 +317,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_reload_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"reload",
 "speed": 10.0
 }, {
@@ -340,7 +340,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_run_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 12.0
 }, {
@@ -351,7 +351,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_shoot_1")
 }],
-"loop": false,
+"loop": 0,
 "name": &"shoot",
 "speed": 14.0
 }]

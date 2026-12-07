@@ -46,7 +46,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 theme_override_font_sizes/font_size = 30
-text = "SYSTEM SETTINGS"
+text = "SOZLAMALAR"
 horizontal_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="Center/MainPanel/Margin/VBox"]
@@ -65,7 +65,7 @@ columns = 2
 [node name="MasterLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Master Volume"
+text = "Umumiy ovoz"
 
 [node name="MasterSliderRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(320, 0)
@@ -88,7 +88,7 @@ horizontal_alignment = 2
 [node name="MusicLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Music Volume"
+text = "Musiqa ovozi"
 
 [node name="MusicSliderRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(320, 0)
@@ -111,7 +111,7 @@ horizontal_alignment = 2
 [node name="SfxLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Sound Effects Volume"
+text = "Effektlar ovozi"
 
 [node name="SfxSliderRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(320, 0)
@@ -131,19 +131,83 @@ theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
 text = "85%"
 horizontal_alignment = 2
 
+[node name="UiLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Interfeys ovozi"
+
+[node name="UiSliderRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="UiSlider" type="HSlider" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid/UiSliderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 85.0
+
+[node name="UiValue" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid/UiSliderRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
+text = "85%"
+horizontal_alignment = 2
+
+[node name="AmbienceLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Muhit ovozi"
+
+[node name="AmbienceSliderRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AmbienceSlider" type="HSlider" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid/AmbienceSliderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 75.0
+
+[node name="AmbienceValue" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid/AmbienceSliderRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
+text = "75%"
+horizontal_alignment = 2
+
+[node name="MuteAllLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Barcha ovozni o‘chirish"
+
+[node name="MuteAllCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+text = "O‘chirish"
+
 [node name="FullscreenLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Fullscreen"
+text = "To‘liq ekran"
 
 [node name="FullscreenCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
-text = "Enabled"
+text = "Yoqilgan"
+
+[node name="ProfileLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Unumdorlik profili"
+
+[node name="ProfileOption" type="OptionButton" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
 
 [node name="FpsLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "FPS Limit"
+text = "FPS chegarasi"
 
 [node name="FpsOption" type="OptionButton" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(200, 38)
@@ -152,34 +216,53 @@ layout_mode = 2
 [node name="VisualEffectsLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Visual Effects"
+text = "Vizual effektlar"
 
 [node name="VisualEffectsOption" type="OptionButton" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(200, 38)
 layout_mode = 2
 
+[node name="CameraShakeLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ekran silkinishi"
+
+[node name="CameraShakeCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+button_pressed = true
+text = "Yoqilgan"
+
+[node name="ReducedFlashLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Yorqin chaqnashni kamaytirish"
+
+[node name="ReducedFlashCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
+layout_mode = 2
+text = "Yoqilgan"
+
 [node name="PreviewLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Mobile Controls Preview"
+text = "Mobil tugmalar ko‘rinishi"
 
 [node name="PreviewCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
-text = "Show Touch UI on PC"
+text = "Kompyuterda ko‘rsatish"
 
 [node name="AutoAimLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Mobile Auto Aim"
+text = "Mobil avto-nishon"
 
 [node name="AutoAimCheck" type="CheckBox" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
-text = "Enabled"
+text = "Yoqilgan"
 
 [node name="OpacityLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Touch Controls Opacity"
+text = "Tugmalar shaffofligi"
 
 [node name="OpacityRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(320, 0)
@@ -203,7 +286,7 @@ horizontal_alignment = 2
 [node name="SizeLabel" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Touch Controls Size"
+text = "Tugmalar o‘lchami"
 
 [node name="SizeRow" type="HBoxContainer" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid"]
 custom_minimum_size = Vector2(320, 0)
@@ -216,13 +299,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = 75.0
 max_value = 135.0
-value = 100.0
+value = 115.0
 
 [node name="SizeValue" type="Label" parent="Center/MainPanel/Margin/VBox/Scroll/FormGrid/SizeRow"]
 custom_minimum_size = Vector2(52, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
-text = "100%"
+text = "115%"
 horizontal_alignment = 2
 
 [node name="StatusLabel" type="Label" parent="Center/MainPanel/Margin/VBox"]
@@ -240,14 +323,14 @@ alignment = 1
 [node name="ApplyButton" parent="Center/MainPanel/Margin/VBox/ButtonsRow" instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(190, 48)
 layout_mode = 2
-text = "APPLY"
+text = "SAQLASH"
 
 [node name="ResetButton" parent="Center/MainPanel/Margin/VBox/ButtonsRow" instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(210, 48)
 layout_mode = 2
-text = "RESET DEFAULTS"
+text = "STANDART"
 
 [node name="BackButton" parent="Center/MainPanel/Margin/VBox/ButtonsRow" instance=ExtResource("4_btn")]
 custom_minimum_size = Vector2(190, 48)
 layout_mode = 2
-text = "BACK"
+text = "ORQAGA"

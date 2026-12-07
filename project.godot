@@ -11,13 +11,20 @@ config_version=5
 [application]
 
 config/name="CYBER RUNNER"
+config/version="1.0.1"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/branding/app_icon.png"
+boot_splash/show_image=true
+boot_splash/image="res://assets/branding/boot_splash.png"
+boot_splash/bg_color=Color(0.0313726, 0.0431373, 0.0980392, 1)
+boot_splash/stretch_mode=1
+boot_splash/use_filter=true
 
 [autoload]
 
 SettingsManager="*res://scripts/autoload/settings_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 SceneTransition="*res://scenes/ui/scene_transition.tscn"
 LevelProgressManager="*res://scripts/autoload/level_progress_manager.gd"
 MobileInputManager="*res://scripts/autoload/mobile_input_manager.gd"
@@ -28,10 +35,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[dotnet]
-
-project/assembly_name="cyberrunner"
+window/handheld/orientation=4
 
 [input]
 
@@ -102,6 +106,7 @@ pause={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

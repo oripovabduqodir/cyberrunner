@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#080B19" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="hexPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#080B19" stop-opacity="1.0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#080B19"/>
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+  <g stroke="#1E293B" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="512" x2="1024" y2="512"/>
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <line x1="0" y1="0" x2="1024" y2="1024" opacity="0.35"/>
+    <line x1="1024" y1="0" x2="0" y2="1024" opacity="0.35"/>
+  </g>
+  <g fill="none" stroke="#8B5CF6" stroke-width="3" opacity="0.35">
+    <circle cx="512" cy="512" r="419"/>
+    <circle cx="512" cy="512" r="348" stroke="#00E5FF" stroke-width="2" opacity="0.28"/>
+  </g>
+
+  <g fill="none" stroke-width="10" stroke-linecap="square">
+    <polyline points="68,164 68,68 164,68" stroke="#00E5FF"/>
+    <polyline points="860,68 956,68 956,164" stroke="#8B5CF6"/>
+    <polyline points="68,860 68,956 164,956" stroke="#8B5CF6"/>
+    <polyline points="860,956 956,956 956,860" stroke="#00E5FF"/>
+  </g>
+
+  <defs>
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="metalCrest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="visorCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00B8D4"/>
+      <stop offset="22%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#A5F3FC"/>
+      <stop offset="78%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#00B8D4"/>
+    </linearGradient>
+    <linearGradient id="sideGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D946EF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Crisp Rim Shadow for Light/Dark contrast -->
+  <path d="M 382,250 L 456,226 L 568,226 L 642,250 L 722,334 L 748,402 L 774,424 L 774,562 L 740,596 L 696,684 L 584,784 L 440,784 L 328,684 L 284,596 L 250,562 L 250,424 L 276,402 L 302,334 Z"
+        fill="#050814" stroke="#00E5FF" stroke-width="5" stroke-linejoin="round" opacity="0.96"/>
+
+  <!-- Tactical Antenna Fins -->
+  <polygon points="274,398 248,308 286,282 308,354" fill="#1E293B" stroke="#8B5CF6" stroke-width="4"/>
+  <polygon points="750,398 776,308 738,282 716,354" fill="#1E293B" stroke="#8B5CF6" stroke-width="4"/>
+  <rect x="266" y="324" width="12" height="44" rx="2" transform="rotate(-12 272 346)" fill="#00E5FF"/>
+  <rect x="746" y="324" width="12" height="44" rx="2" transform="rotate(12 752 346)" fill="#00E5FF"/>
+
+  <!-- Main Cranium Armor Shell -->
+  <path d="M 384,262 L 456,238 L 568,238 L 640,262 L 714,344 L 732,426 L 702,658 L 578,768 L 446,768 L 322,658 L 292,426 L 310,344 Z"
+        fill="url(#metalDark)" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Upper Faceted Brow Plates -->
+  <polygon points="316,356 392,272 470,272 470,418 308,424" fill="#334155" opacity="0.85"/>
+  <polygon points="708,356 632,272 554,272 554,418 716,424" fill="#334155" opacity="0.85"/>
+
+  <!-- Central Armored Crest & Neon Core -->
+  <polygon points="462,238 562,238 548,434 512,452 476,434" fill="url(#metalCrest)" stroke="#64748B" stroke-width="3"/>
+  <polygon points="496,262 528,262 522,398 512,412 502,398" fill="#080B19"/>
+  <polygon points="503,272 521,272 517,390 512,400 507,390" fill="#00E5FF"/>
+  <polygon points="476,258 490,258 486,338 476,338" fill="#8B5CF6"/>
+  <polygon points="534,258 548,258 548,338 538,338" fill="#8B5CF6"/>
+
+  <!-- Ear Cyber Pods + Magenta Accents -->
+  <polygon points="262,434 304,414 316,568 282,584 262,554" fill="#1E293B" stroke="#64748B" stroke-width="3"/>
+  <polygon points="762,434 720,414 708,568 742,584 762,554" fill="#1E293B" stroke="#64748B" stroke-width="3"/>
+  <rect x="274" y="454" width="16" height="86" rx="4" fill="url(#sideGlow)"/>
+  <rect x="734" y="454" width="16" height="86" rx="4" fill="url(#sideGlow)"/>
+
+  <!-- Visor Recessed Housing -->
+  <polygon points="296,438 476,472 512,492 548,472 728,438 710,552 554,580 512,558 470,580 314,552"
+           fill="#060B18" stroke="#8B5CF6" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Glowing Tactical V-Visor -->
+  <polygon points="312,456 472,486 512,506 552,486 712,456 696,536 556,560 512,538 468,560 328,536"
+           fill="url(#visorCyan)"/>
+  <!-- Inner High-Contrast Visor Optical Slit -->
+  <polygon points="334,478 468,502 512,518 556,502 690,478 684,498 556,522 512,534 468,522 340,498"
+           fill="#ECFEFF" opacity="0.92"/>
+  <!-- Corner Sensor Nodes (Neon Magenta) -->
+  <polygon points="318,464 342,468 338,484 316,478" fill="#D946EF"/>
+  <polygon points="706,464 682,468 686,484 708,478" fill="#D946EF"/>
+
+  <!-- Lower Cheek Armor Facets -->
+  <polygon points="318,568 460,594 454,686 356,646" fill="#334155" stroke="#475569" stroke-width="2"/>
+  <polygon points="706,568 564,594 570,686 668,646" fill="#334155" stroke="#475569" stroke-width="2"/>
+  <line x1="358" y1="598" x2="438" y2="614" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round"/>
+  <line x1="666" y1="598" x2="586" y2="614" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Respirator Chin Guard & Energy Vents -->
+  <polygon points="444,602 512,576 580,602 572,746 452,746" fill="#0F172A" stroke="#64748B" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="462,626 562,626 554,732 470,732" fill="#080B19"/>
+  <rect x="478" y="644" width="14" height="64" rx="3" fill="#00E5FF"/>
+  <rect x="505" y="634" width="14" height="78" rx="3" fill="#D946EF"/>
+  <rect x="532" y="644" width="14" height="64" rx="3" fill="#00E5FF"/>
+
+</svg>

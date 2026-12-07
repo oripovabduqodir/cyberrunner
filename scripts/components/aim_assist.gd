@@ -12,12 +12,41 @@ class_name AimAssist
 @onready var target_indicator: Node2D = $TargetIndicator
 
 var _locked_target: Node2D = null
+var _cached_melee_target: Node2D = null
 var _indicator_angle: float = 0.0
+var _enemy_cache: Array[Node2D] = []
+var _cache_dirty: bool = true
+var _cache_refresh_msec: int = -1000
+var _last_scan_frame: int = -1
+var _last_scan_msec: int = -1000
+var _last_scan_origin: Vector2 = Vector2(INF, INF)
 
 
 func _ready() -> void:
 	target_indicator.visible = false
 	target_indicator.top_level = true
+	los_ray.enabled = false
+	set_process(enabled)
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		if not tree.node_added.is_connected(_on_tree_node_changed):
+			tree.node_added.connect(_on_tree_node_changed)
+		if not tree.node_removed.is_connected(_on_tree_node_changed):
+			tree.node_removed.connect(_on_tree_node_changed)
+
+
+func _exit_tree() -> void:
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		if tree.node_added.is_connected(_on_tree_node_changed):
+			tree.node_added.disconnect(_on_tree_node_changed)
+		if tree.node_removed.is_connected(_on_tree_node_changed):
+			tree.node_removed.disconnect(_on_tree_node_changed)
+
+
+func _on_tree_node_changed(node: Node) -> void:
+	if node is EnemyBase or node is OmegaXBoss:
+		_cache_dirty = true
 
 
 func _process(delta: float) -> void:
@@ -33,8 +62,11 @@ func _process(delta: float) -> void:
 
 func set_enabled(is_enabled: bool) -> void:
 	enabled = is_enabled
+	set_process(enabled)
 	if not enabled:
 		_locked_target = null
+		_cached_melee_target = null
+		_last_scan_frame = -1
 		target_indicator.visible = false
 
 
@@ -42,8 +74,8 @@ func get_aim_direction(origin: Vector2, fallback_dir: Vector2) -> Vector2:
 	if not enabled:
 		return fallback_dir
 
-	_locked_target = _select_target(origin, max_range)
-	if _locked_target != null:
+	_refresh_targets_if_needed(origin)
+	if _locked_target != null and is_instance_valid(_locked_target) and not _is_target_dead(_locked_target):
 		return (_get_target_aim_point(_locked_target) - origin).normalized()
 	return fallback_dir
 
@@ -52,14 +84,31 @@ func get_melee_aim_direction(origin: Vector2, fallback_dir: Vector2) -> Vector2:
 	if not enabled:
 		return fallback_dir
 
-	var melee_target: Node2D = _find_closest_valid_target(origin, melee_range)
-	if melee_target != null:
-		return (_get_target_aim_point(melee_target) - origin).normalized()
+	_refresh_targets_if_needed(origin)
+	if _cached_melee_target != null and is_instance_valid(_cached_melee_target) and not _is_target_dead(_cached_melee_target):
+		return (_get_target_aim_point(_cached_melee_target) - origin).normalized()
 	return fallback_dir
 
 
-func _select_target(origin: Vector2, range_limit: float) -> Node2D:
-	# Anti-jitter: joriy nishon hali tirik, ko'rinadigan va masofada bo'lsa, keskin almashtirmaslik
+func _refresh_targets_if_needed(origin: Vector2) -> void:
+	var now_msec: int = Time.get_ticks_msec()
+	var cur_frame: int = Engine.get_physics_frames()
+	var locked_invalid: bool = _locked_target != null and (not is_instance_valid(_locked_target) or _is_target_dead(_locked_target))
+	var melee_invalid: bool = _cached_melee_target != null and (not is_instance_valid(_cached_melee_target) or _is_target_dead(_cached_melee_target))
+	var moved_far: bool = _last_scan_origin.x == INF or origin.distance_squared_to(_last_scan_origin) > 576.0
+
+	if not _cache_dirty and not locked_invalid and not melee_invalid and not moved_far:
+		if cur_frame == _last_scan_frame or (now_msec - _last_scan_msec) < 50:
+			return
+
+	_last_scan_frame = cur_frame
+	_last_scan_msec = now_msec
+	_last_scan_origin = origin
+	var candidate_ranged: Node2D = _scan_best_targets(origin, max_range, melee_range)
+	_locked_target = _apply_ranged_hysteresis(origin, max_range, candidate_ranged)
+
+
+func _apply_ranged_hysteresis(origin: Vector2, range_limit: float, candidate: Node2D) -> Node2D:
 	var keep_dist_sq: float = INF
 	if _locked_target != null and is_instance_valid(_locked_target) and not _is_target_dead(_locked_target):
 		var cur_point: Vector2 = _get_target_aim_point(_locked_target)
@@ -67,7 +116,6 @@ func _select_target(origin: Vector2, range_limit: float) -> Node2D:
 		if cur_d2 <= (range_limit * 1.12) * (range_limit * 1.12) and _has_line_of_sight(origin, cur_point):
 			keep_dist_sq = cur_d2
 
-	var candidate: Node2D = _find_closest_valid_target(origin, range_limit)
 	if candidate == null:
 		return _locked_target if keep_dist_sq < INF else null
 
@@ -79,28 +127,48 @@ func _select_target(origin: Vector2, range_limit: float) -> Node2D:
 	return candidate
 
 
-func _find_closest_valid_target(origin: Vector2, range_limit: float) -> Node2D:
-	var enemies: Array[Node] = get_tree().get_nodes_in_group(&"enemies")
-	var best_target: Node2D = null
-	var best_dist_sq: float = range_limit * range_limit
+func _ensure_enemy_cache(now_msec: int) -> void:
+	if not _cache_dirty and (now_msec - _cache_refresh_msec) < 250:
+		return
+	_cache_dirty = false
+	_cache_refresh_msec = now_msec
+	_enemy_cache.clear()
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	for node in tree.get_nodes_in_group(&"enemies"):
+		if node is Node2D and is_instance_valid(node):
+			_enemy_cache.append(node as Node2D)
 
-	for node in enemies:
-		if not (node is Node2D):
-			continue
-		var enemy := node as Node2D
-		if _is_target_dead(enemy):
+
+func _scan_best_targets(origin: Vector2, ranged_limit: float, melee_limit: float) -> Node2D:
+	_ensure_enemy_cache(Time.get_ticks_msec())
+	var best_ranged: Node2D = null
+	var best_ranged_d2: float = ranged_limit * ranged_limit
+	var best_melee: Node2D = null
+	var best_melee_d2: float = melee_limit * melee_limit
+
+	for enemy in _enemy_cache:
+		if not is_instance_valid(enemy) or _is_target_dead(enemy):
 			continue
 
 		var aim_pt: Vector2 = _get_target_aim_point(enemy)
 		var dist_sq: float = origin.distance_squared_to(aim_pt)
-		if dist_sq > best_dist_sq:
+		if dist_sq > best_ranged_d2 and dist_sq > best_melee_d2:
 			continue
 
-		if _has_line_of_sight(origin, aim_pt):
-			best_dist_sq = dist_sq
-			best_target = enemy
+		if not _has_line_of_sight(origin, aim_pt):
+			continue
 
-	return best_target
+		if dist_sq <= best_ranged_d2:
+			best_ranged_d2 = dist_sq
+			best_ranged = enemy
+		if dist_sq <= best_melee_d2:
+			best_melee_d2 = dist_sq
+			best_melee = enemy
+
+	_cached_melee_target = best_melee
+	return best_ranged
 
 
 func _is_target_dead(node: Node2D) -> bool:

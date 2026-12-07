@@ -29,6 +29,8 @@ func _update_pivot() -> void:
 func _on_hover_or_focus_entered() -> void:
 	if disabled:
 		return
+	if has_node("/root/AudioManager"):
+		AudioManager.play_ui(&"ui_focus")
 	_animate_scale(hover_scale)
 
 
@@ -42,6 +44,8 @@ func _on_hover_or_focus_exited() -> void:
 func _on_button_down() -> void:
 	if disabled:
 		return
+	if has_node("/root/AudioManager"):
+		AudioManager.play_ui(&"ui_click")
 	_animate_scale(press_scale)
 
 

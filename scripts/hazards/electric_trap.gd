@@ -24,12 +24,17 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	state_timer.timeout.connect(_on_state_timer_timeout)
+	set_physics_process(false)
 	_enter_inactive(start_delay if start_delay > 0.0 else inactive_duration)
 
 
 func _physics_process(_delta: float) -> void:
-	if _state == State.ACTIVE and _player_inside != null and is_instance_valid(_player_inside):
-		_player_inside.take_damage(damage, Vector2.UP)
+	if _player_inside == null or not is_instance_valid(_player_inside):
+		_player_inside = null
+		set_physics_process(false)
+		return
+	if _state == State.ACTIVE:
+		_player_inside.take_damage(damage, Vector2.UP, true)
 
 
 func _enter_inactive(wait: float) -> void:
@@ -69,8 +74,10 @@ func _on_state_timer_timeout() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		_player_inside = body as Player
+		set_physics_process(true)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == _player_inside:
 		_player_inside = null
+		set_physics_process(false)

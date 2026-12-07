@@ -16,6 +16,7 @@ var _regen_delay_timer: float = 0.0
 func _ready() -> void:
 	current_energy = max_energy
 	energy_changed.emit(current_energy, max_energy)
+	set_process(false)
 
 
 func _process(delta: float) -> void:
@@ -28,6 +29,8 @@ func _process(delta: float) -> void:
 		current_energy = minf(max_energy, current_energy + regen_rate * delta)
 		if not is_equal_approx(prev, current_energy):
 			energy_changed.emit(current_energy, max_energy)
+	if current_energy >= max_energy:
+		set_process(false)
 
 
 func can_spend(amount: float) -> bool:
@@ -40,6 +43,7 @@ func spend(amount: float) -> bool:
 
 	current_energy = maxf(0.0, current_energy - amount)
 	_regen_delay_timer = regen_delay
+	set_process(true)
 	energy_changed.emit(current_energy, max_energy)
 	return true
 
@@ -59,4 +63,5 @@ func restore(amount: float) -> float:
 func reset_energy() -> void:
 	_regen_delay_timer = 0.0
 	current_energy = max_energy
+	set_process(false)
 	energy_changed.emit(current_energy, max_energy)

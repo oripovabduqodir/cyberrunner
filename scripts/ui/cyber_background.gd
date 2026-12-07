@@ -86,6 +86,13 @@ func apply_visual_quality(quality: int) -> void:
 			rain_particles.visible = true
 			rain_particles.amount = 140
 			rain_particles.emitting = true
+	set_process(_parallax_enabled or _fog_enabled)
+	if flicker_timer != null:
+		if _flicker_enabled:
+			if flicker_timer.is_stopped():
+				flicker_timer.start()
+		else:
+			flicker_timer.stop()
 
 
 func _on_flicker_timer_timeout() -> void:
